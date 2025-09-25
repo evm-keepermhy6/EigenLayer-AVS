@@ -46,6 +46,7 @@ const (
 	Aggregator_RunTrigger_FullMethodName         = "/aggregator.Aggregator/RunTrigger"
 	Aggregator_SimulateTask_FullMethodName       = "/aggregator.Aggregator/SimulateTask"
 	Aggregator_GetTokenMetadata_FullMethodName   = "/aggregator.Aggregator/GetTokenMetadata"
+	Aggregator_EstimateFees_FullMethodName       = "/aggregator.Aggregator/EstimateFees"
 )
 
 // AggregatorClient is the client API for Aggregator service.
@@ -108,6 +109,10 @@ type AggregatorClient interface {
 	SimulateTask(ctx context.Context, in *SimulateTaskReq, opts ...grpc.CallOption) (*Execution, error)
 	// GetTokenMetadata allows looking up ERC20 token metadata by contract address
 	GetTokenMetadata(ctx context.Context, in *GetTokenMetadataReq, opts ...grpc.CallOption) (*GetTokenMetadataResp, error)
+	// EstimateFees provides comprehensive fee estimation for workflow deployment
+	// Includes gas costs, automation fees, smart wallet creation fees, and promotional discounts
+	// Called before CreateTask to help users understand total costs
+	EstimateFees(ctx context.Context, in *EstimateFeesReq, opts ...grpc.CallOption) (*EstimateFeesResp, error)
 }
 
 type aggregatorClient struct {
@@ -388,6 +393,16 @@ func (c *aggregatorClient) GetTokenMetadata(ctx context.Context, in *GetTokenMet
 	return out, nil
 }
 
+func (c *aggregatorClient) EstimateFees(ctx context.Context, in *EstimateFeesReq, opts ...grpc.CallOption) (*EstimateFeesResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EstimateFeesResp)
+	err := c.cc.Invoke(ctx, Aggregator_EstimateFees_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AggregatorServer is the server API for Aggregator service.
 // All implementations must embed UnimplementedAggregatorServer
 // for forward compatibility.
@@ -448,6 +463,10 @@ type AggregatorServer interface {
 	SimulateTask(context.Context, *SimulateTaskReq) (*Execution, error)
 	// GetTokenMetadata allows looking up ERC20 token metadata by contract address
 	GetTokenMetadata(context.Context, *GetTokenMetadataReq) (*GetTokenMetadataResp, error)
+	// EstimateFees provides comprehensive fee estimation for workflow deployment
+	// Includes gas costs, automation fees, smart wallet creation fees, and promotional discounts
+	// Called before CreateTask to help users understand total costs
+	EstimateFees(context.Context, *EstimateFeesReq) (*EstimateFeesResp, error)
 	mustEmbedUnimplementedAggregatorServer()
 }
 
@@ -538,6 +557,9 @@ func (UnimplementedAggregatorServer) SimulateTask(context.Context, *SimulateTask
 }
 func (UnimplementedAggregatorServer) GetTokenMetadata(context.Context, *GetTokenMetadataReq) (*GetTokenMetadataResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetTokenMetadata not implemented")
+}
+func (UnimplementedAggregatorServer) EstimateFees(context.Context, *EstimateFeesReq) (*EstimateFeesResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method EstimateFees not implemented")
 }
 func (UnimplementedAggregatorServer) mustEmbedUnimplementedAggregatorServer() {}
 func (UnimplementedAggregatorServer) testEmbeddedByValue()                    {}
@@ -1046,6 +1068,24 @@ func _Aggregator_GetTokenMetadata_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Aggregator_EstimateFees_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EstimateFeesReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AggregatorServer).EstimateFees(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Aggregator_EstimateFees_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AggregatorServer).EstimateFees(ctx, req.(*EstimateFeesReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Aggregator_ServiceDesc is the grpc.ServiceDesc for Aggregator service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1160,6 +1200,10 @@ var Aggregator_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetTokenMetadata",
 			Handler:    _Aggregator_GetTokenMetadata_Handler,
+		},
+		{
+			MethodName: "EstimateFees",
+			Handler:    _Aggregator_EstimateFees_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

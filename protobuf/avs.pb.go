@@ -5666,6 +5666,772 @@ func (x *SimulateTaskReq) GetInputVariables() map[string]*structpb.Value {
 	return nil
 }
 
+// Request message for EstimateFees
+type EstimateFeesReq struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Complete workflow definition for fee estimation (similar to SimulateTaskReq)
+	Trigger *TaskTrigger `protobuf:"bytes,1,opt,name=trigger,proto3" json:"trigger,omitempty"` // The trigger configuration
+	Nodes   []*TaskNode  `protobuf:"bytes,2,rep,name=nodes,proto3" json:"nodes,omitempty"`     // All workflow nodes
+	Edges   []*TaskEdge  `protobuf:"bytes,3,rep,name=edges,proto3" json:"edges,omitempty"`     // All edges connecting the nodes
+	// Workflow lifecycle parameters
+	CreatedAt    int64 `protobuf:"varint,4,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`          // Timestamp when workflow will be created (milliseconds)
+	ExpireAt     int64 `protobuf:"varint,5,opt,name=expire_at,json=expireAt,proto3" json:"expire_at,omitempty"`             // Timestamp when workflow will expire (milliseconds)
+	MaxExecution int64 `protobuf:"varint,6,opt,name=max_execution,json=maxExecution,proto3" json:"max_execution,omitempty"` // Maximum number of executions allowed
+	// Smart wallet runner (optional - if not provided, extracted from input_variables)
+	// This is kept for backward compatibility, but input_variables.workflowContext.runner is preferred
+	Runner string `protobuf:"bytes,7,opt,name=runner,proto3" json:"runner,omitempty"` // Smart wallet address to use for gas estimation
+	// Input variables for workflow execution simulation
+	// Expected to contain workflowContext with runner, chainId, and other execution context
+	InputVariables map[string]*structpb.Value `protobuf:"bytes,8,rep,name=input_variables,json=inputVariables,proto3" json:"input_variables,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *EstimateFeesReq) Reset() {
+	*x = EstimateFeesReq{}
+	mi := &file_avs_proto_msgTypes[69]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EstimateFeesReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EstimateFeesReq) ProtoMessage() {}
+
+func (x *EstimateFeesReq) ProtoReflect() protoreflect.Message {
+	mi := &file_avs_proto_msgTypes[69]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EstimateFeesReq.ProtoReflect.Descriptor instead.
+func (*EstimateFeesReq) Descriptor() ([]byte, []int) {
+	return file_avs_proto_rawDescGZIP(), []int{69}
+}
+
+func (x *EstimateFeesReq) GetTrigger() *TaskTrigger {
+	if x != nil {
+		return x.Trigger
+	}
+	return nil
+}
+
+func (x *EstimateFeesReq) GetNodes() []*TaskNode {
+	if x != nil {
+		return x.Nodes
+	}
+	return nil
+}
+
+func (x *EstimateFeesReq) GetEdges() []*TaskEdge {
+	if x != nil {
+		return x.Edges
+	}
+	return nil
+}
+
+func (x *EstimateFeesReq) GetCreatedAt() int64 {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return 0
+}
+
+func (x *EstimateFeesReq) GetExpireAt() int64 {
+	if x != nil {
+		return x.ExpireAt
+	}
+	return 0
+}
+
+func (x *EstimateFeesReq) GetMaxExecution() int64 {
+	if x != nil {
+		return x.MaxExecution
+	}
+	return 0
+}
+
+func (x *EstimateFeesReq) GetRunner() string {
+	if x != nil {
+		return x.Runner
+	}
+	return ""
+}
+
+func (x *EstimateFeesReq) GetInputVariables() map[string]*structpb.Value {
+	if x != nil {
+		return x.InputVariables
+	}
+	return nil
+}
+
+// Fee amount in both native token and USD
+type FeeAmount struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	NativeTokenAmount string                 `protobuf:"bytes,1,opt,name=native_token_amount,json=nativeTokenAmount,proto3" json:"native_token_amount,omitempty"` // Amount in native token (wei for ETH)
+	NativeTokenSymbol string                 `protobuf:"bytes,2,opt,name=native_token_symbol,json=nativeTokenSymbol,proto3" json:"native_token_symbol,omitempty"` // Native token symbol (e.g., "ETH", "BNB", "MATIC")
+	UsdAmount         string                 `protobuf:"bytes,3,opt,name=usd_amount,json=usdAmount,proto3" json:"usd_amount,omitempty"`                           // Equivalent amount in USD (with 2 decimal places)
+	ApTokenAmount     string                 `protobuf:"bytes,4,opt,name=ap_token_amount,json=apTokenAmount,proto3" json:"ap_token_amount,omitempty"`             // Future: Amount in AP tokens
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *FeeAmount) Reset() {
+	*x = FeeAmount{}
+	mi := &file_avs_proto_msgTypes[70]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FeeAmount) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FeeAmount) ProtoMessage() {}
+
+func (x *FeeAmount) ProtoReflect() protoreflect.Message {
+	mi := &file_avs_proto_msgTypes[70]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FeeAmount.ProtoReflect.Descriptor instead.
+func (*FeeAmount) Descriptor() ([]byte, []int) {
+	return file_avs_proto_rawDescGZIP(), []int{70}
+}
+
+func (x *FeeAmount) GetNativeTokenAmount() string {
+	if x != nil {
+		return x.NativeTokenAmount
+	}
+	return ""
+}
+
+func (x *FeeAmount) GetNativeTokenSymbol() string {
+	if x != nil {
+		return x.NativeTokenSymbol
+	}
+	return ""
+}
+
+func (x *FeeAmount) GetUsdAmount() string {
+	if x != nil {
+		return x.UsdAmount
+	}
+	return ""
+}
+
+func (x *FeeAmount) GetApTokenAmount() string {
+	if x != nil {
+		return x.ApTokenAmount
+	}
+	return ""
+}
+
+// Gas fee breakdown for blockchain operations
+type GasFeeBreakdown struct {
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	TotalGasFees *FeeAmount             `protobuf:"bytes,1,opt,name=total_gas_fees,json=totalGasFees,proto3" json:"total_gas_fees,omitempty"` // Total estimated gas costs
+	// Per-operation breakdown
+	Operations []*GasOperationFee `protobuf:"bytes,2,rep,name=operations,proto3" json:"operations,omitempty"`
+	// Gas estimation metadata
+	GasPriceGwei       string `protobuf:"bytes,3,opt,name=gas_price_gwei,json=gasPriceGwei,proto3" json:"gas_price_gwei,omitempty"`                  // Current gas price in Gwei
+	TotalGasUnits      string `protobuf:"bytes,4,opt,name=total_gas_units,json=totalGasUnits,proto3" json:"total_gas_units,omitempty"`               // Total estimated gas units
+	EstimationAccurate bool   `protobuf:"varint,5,opt,name=estimation_accurate,json=estimationAccurate,proto3" json:"estimation_accurate,omitempty"` // Whether estimation used real RPC or fallback
+	EstimationMethod   string `protobuf:"bytes,6,opt,name=estimation_method,json=estimationMethod,proto3" json:"estimation_method,omitempty"`        // "rpc_estimate" or "tenderly_simulation" or "fallback"
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *GasFeeBreakdown) Reset() {
+	*x = GasFeeBreakdown{}
+	mi := &file_avs_proto_msgTypes[71]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GasFeeBreakdown) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GasFeeBreakdown) ProtoMessage() {}
+
+func (x *GasFeeBreakdown) ProtoReflect() protoreflect.Message {
+	mi := &file_avs_proto_msgTypes[71]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GasFeeBreakdown.ProtoReflect.Descriptor instead.
+func (*GasFeeBreakdown) Descriptor() ([]byte, []int) {
+	return file_avs_proto_rawDescGZIP(), []int{71}
+}
+
+func (x *GasFeeBreakdown) GetTotalGasFees() *FeeAmount {
+	if x != nil {
+		return x.TotalGasFees
+	}
+	return nil
+}
+
+func (x *GasFeeBreakdown) GetOperations() []*GasOperationFee {
+	if x != nil {
+		return x.Operations
+	}
+	return nil
+}
+
+func (x *GasFeeBreakdown) GetGasPriceGwei() string {
+	if x != nil {
+		return x.GasPriceGwei
+	}
+	return ""
+}
+
+func (x *GasFeeBreakdown) GetTotalGasUnits() string {
+	if x != nil {
+		return x.TotalGasUnits
+	}
+	return ""
+}
+
+func (x *GasFeeBreakdown) GetEstimationAccurate() bool {
+	if x != nil {
+		return x.EstimationAccurate
+	}
+	return false
+}
+
+func (x *GasFeeBreakdown) GetEstimationMethod() string {
+	if x != nil {
+		return x.EstimationMethod
+	}
+	return ""
+}
+
+// Individual gas operation fee
+type GasOperationFee struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	OperationType string                 `protobuf:"bytes,1,opt,name=operation_type,json=operationType,proto3" json:"operation_type,omitempty"` // "contract_write", "eth_transfer", "smart_wallet_creation"
+	NodeId        string                 `protobuf:"bytes,2,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`                      // Associated node ID
+	MethodName    string                 `protobuf:"bytes,3,opt,name=method_name,json=methodName,proto3" json:"method_name,omitempty"`          // Contract method name (for contract_write)
+	Fee           *FeeAmount             `protobuf:"bytes,4,opt,name=fee,proto3" json:"fee,omitempty"`                                          // Fee for this operation
+	GasUnits      string                 `protobuf:"bytes,5,opt,name=gas_units,json=gasUnits,proto3" json:"gas_units,omitempty"`                // Estimated gas units for this operation
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GasOperationFee) Reset() {
+	*x = GasOperationFee{}
+	mi := &file_avs_proto_msgTypes[72]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GasOperationFee) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GasOperationFee) ProtoMessage() {}
+
+func (x *GasOperationFee) ProtoReflect() protoreflect.Message {
+	mi := &file_avs_proto_msgTypes[72]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GasOperationFee.ProtoReflect.Descriptor instead.
+func (*GasOperationFee) Descriptor() ([]byte, []int) {
+	return file_avs_proto_rawDescGZIP(), []int{72}
+}
+
+func (x *GasOperationFee) GetOperationType() string {
+	if x != nil {
+		return x.OperationType
+	}
+	return ""
+}
+
+func (x *GasOperationFee) GetNodeId() string {
+	if x != nil {
+		return x.NodeId
+	}
+	return ""
+}
+
+func (x *GasOperationFee) GetMethodName() string {
+	if x != nil {
+		return x.MethodName
+	}
+	return ""
+}
+
+func (x *GasOperationFee) GetFee() *FeeAmount {
+	if x != nil {
+		return x.Fee
+	}
+	return nil
+}
+
+func (x *GasOperationFee) GetGasUnits() string {
+	if x != nil {
+		return x.GasUnits
+	}
+	return ""
+}
+
+// Smart wallet creation fees
+type SmartWalletCreationFee struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	CreationRequired bool                   `protobuf:"varint,1,opt,name=creation_required,json=creationRequired,proto3" json:"creation_required,omitempty"` // Whether new smart wallet deployment is needed
+	CreationFee      *FeeAmount             `protobuf:"bytes,2,opt,name=creation_fee,json=creationFee,proto3" json:"creation_fee,omitempty"`                 // Gas cost for factory.createAccount()
+	InitialFunding   *FeeAmount             `protobuf:"bytes,3,opt,name=initial_funding,json=initialFunding,proto3" json:"initial_funding,omitempty"`        // Recommended initial funding amount
+	WalletAddress    string                 `protobuf:"bytes,4,opt,name=wallet_address,json=walletAddress,proto3" json:"wallet_address,omitempty"`           // Predicted or existing wallet address
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *SmartWalletCreationFee) Reset() {
+	*x = SmartWalletCreationFee{}
+	mi := &file_avs_proto_msgTypes[73]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SmartWalletCreationFee) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SmartWalletCreationFee) ProtoMessage() {}
+
+func (x *SmartWalletCreationFee) ProtoReflect() protoreflect.Message {
+	mi := &file_avs_proto_msgTypes[73]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SmartWalletCreationFee.ProtoReflect.Descriptor instead.
+func (*SmartWalletCreationFee) Descriptor() ([]byte, []int) {
+	return file_avs_proto_rawDescGZIP(), []int{73}
+}
+
+func (x *SmartWalletCreationFee) GetCreationRequired() bool {
+	if x != nil {
+		return x.CreationRequired
+	}
+	return false
+}
+
+func (x *SmartWalletCreationFee) GetCreationFee() *FeeAmount {
+	if x != nil {
+		return x.CreationFee
+	}
+	return nil
+}
+
+func (x *SmartWalletCreationFee) GetInitialFunding() *FeeAmount {
+	if x != nil {
+		return x.InitialFunding
+	}
+	return nil
+}
+
+func (x *SmartWalletCreationFee) GetWalletAddress() string {
+	if x != nil {
+		return x.WalletAddress
+	}
+	return ""
+}
+
+// Automation fee structure based on trigger type and duration
+type AutomationFee struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	BaseFee       *FeeAmount             `protobuf:"bytes,1,opt,name=base_fee,json=baseFee,proto3" json:"base_fee,omitempty"`                   // Base automation fee
+	MonitoringFee *FeeAmount             `protobuf:"bytes,2,opt,name=monitoring_fee,json=monitoringFee,proto3" json:"monitoring_fee,omitempty"` // Ongoing monitoring cost (for time/event triggers)
+	ExecutionFee  *FeeAmount             `protobuf:"bytes,3,opt,name=execution_fee,json=executionFee,proto3" json:"execution_fee,omitempty"`    // Per-execution fee
+	// Fee calculation details
+	TriggerType          string `protobuf:"bytes,4,opt,name=trigger_type,json=triggerType,proto3" json:"trigger_type,omitempty"`                              // "manual", "cron", "event", "block", "fixed_time"
+	EstimatedExecutions  int64  `protobuf:"varint,5,opt,name=estimated_executions,json=estimatedExecutions,proto3" json:"estimated_executions,omitempty"`     // Estimated number of executions over workflow lifetime
+	DurationMinutes      int64  `protobuf:"varint,6,opt,name=duration_minutes,json=durationMinutes,proto3" json:"duration_minutes,omitempty"`                 // How long monitoring will run (minutes)
+	FeeCalculationMethod string `protobuf:"bytes,7,opt,name=fee_calculation_method,json=feeCalculationMethod,proto3" json:"fee_calculation_method,omitempty"` // Description of how fee was calculated
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *AutomationFee) Reset() {
+	*x = AutomationFee{}
+	mi := &file_avs_proto_msgTypes[74]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AutomationFee) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AutomationFee) ProtoMessage() {}
+
+func (x *AutomationFee) ProtoReflect() protoreflect.Message {
+	mi := &file_avs_proto_msgTypes[74]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AutomationFee.ProtoReflect.Descriptor instead.
+func (*AutomationFee) Descriptor() ([]byte, []int) {
+	return file_avs_proto_rawDescGZIP(), []int{74}
+}
+
+func (x *AutomationFee) GetBaseFee() *FeeAmount {
+	if x != nil {
+		return x.BaseFee
+	}
+	return nil
+}
+
+func (x *AutomationFee) GetMonitoringFee() *FeeAmount {
+	if x != nil {
+		return x.MonitoringFee
+	}
+	return nil
+}
+
+func (x *AutomationFee) GetExecutionFee() *FeeAmount {
+	if x != nil {
+		return x.ExecutionFee
+	}
+	return nil
+}
+
+func (x *AutomationFee) GetTriggerType() string {
+	if x != nil {
+		return x.TriggerType
+	}
+	return ""
+}
+
+func (x *AutomationFee) GetEstimatedExecutions() int64 {
+	if x != nil {
+		return x.EstimatedExecutions
+	}
+	return 0
+}
+
+func (x *AutomationFee) GetDurationMinutes() int64 {
+	if x != nil {
+		return x.DurationMinutes
+	}
+	return 0
+}
+
+func (x *AutomationFee) GetFeeCalculationMethod() string {
+	if x != nil {
+		return x.FeeCalculationMethod
+	}
+	return ""
+}
+
+// Promotional discounts and fee reductions
+type FeeDiscount struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	DiscountType       string                 `protobuf:"bytes,1,opt,name=discount_type,json=discountType,proto3" json:"discount_type,omitempty"`                     // "new_user", "volume", "promotional", "beta_program"
+	DiscountName       string                 `protobuf:"bytes,2,opt,name=discount_name,json=discountName,proto3" json:"discount_name,omitempty"`                     // Human-readable discount name
+	AppliesTo          string                 `protobuf:"bytes,3,opt,name=applies_to,json=appliesTo,proto3" json:"applies_to,omitempty"`                              // "gas_fees", "automation_fees", "creation_fees", "all"
+	DiscountPercentage float32                `protobuf:"fixed32,4,opt,name=discount_percentage,json=discountPercentage,proto3" json:"discount_percentage,omitempty"` // Discount percentage (0.0 to 100.0)
+	DiscountAmount     *FeeAmount             `protobuf:"bytes,5,opt,name=discount_amount,json=discountAmount,proto3" json:"discount_amount,omitempty"`               // Absolute discount amount
+	ExpiryDate         string                 `protobuf:"bytes,6,opt,name=expiry_date,json=expiryDate,proto3" json:"expiry_date,omitempty"`                           // When discount expires (ISO 8601 format)
+	Terms              string                 `protobuf:"bytes,7,opt,name=terms,proto3" json:"terms,omitempty"`                                                       // Terms and conditions for discount
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *FeeDiscount) Reset() {
+	*x = FeeDiscount{}
+	mi := &file_avs_proto_msgTypes[75]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FeeDiscount) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FeeDiscount) ProtoMessage() {}
+
+func (x *FeeDiscount) ProtoReflect() protoreflect.Message {
+	mi := &file_avs_proto_msgTypes[75]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FeeDiscount.ProtoReflect.Descriptor instead.
+func (*FeeDiscount) Descriptor() ([]byte, []int) {
+	return file_avs_proto_rawDescGZIP(), []int{75}
+}
+
+func (x *FeeDiscount) GetDiscountType() string {
+	if x != nil {
+		return x.DiscountType
+	}
+	return ""
+}
+
+func (x *FeeDiscount) GetDiscountName() string {
+	if x != nil {
+		return x.DiscountName
+	}
+	return ""
+}
+
+func (x *FeeDiscount) GetAppliesTo() string {
+	if x != nil {
+		return x.AppliesTo
+	}
+	return ""
+}
+
+func (x *FeeDiscount) GetDiscountPercentage() float32 {
+	if x != nil {
+		return x.DiscountPercentage
+	}
+	return 0
+}
+
+func (x *FeeDiscount) GetDiscountAmount() *FeeAmount {
+	if x != nil {
+		return x.DiscountAmount
+	}
+	return nil
+}
+
+func (x *FeeDiscount) GetExpiryDate() string {
+	if x != nil {
+		return x.ExpiryDate
+	}
+	return ""
+}
+
+func (x *FeeDiscount) GetTerms() string {
+	if x != nil {
+		return x.Terms
+	}
+	return ""
+}
+
+// Response message for EstimateFees
+type EstimateFeesResp struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Success   bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`                                                // Whether fee estimation was successful
+	Error     string                 `protobuf:"bytes,2,opt,name=error,proto3" json:"error,omitempty"`                                                     // Error message if estimation failed
+	ErrorCode ErrorCode              `protobuf:"varint,3,opt,name=error_code,json=errorCode,proto3,enum=aggregator.ErrorCode" json:"error_code,omitempty"` // Structured error code
+	// Fee breakdown
+	GasFees        *GasFeeBreakdown        `protobuf:"bytes,4,opt,name=gas_fees,json=gasFees,proto3" json:"gas_fees,omitempty"`                      // Estimated gas fees
+	AutomationFees *AutomationFee          `protobuf:"bytes,5,opt,name=automation_fees,json=automationFees,proto3" json:"automation_fees,omitempty"` // Automation and monitoring fees
+	CreationFees   *SmartWalletCreationFee `protobuf:"bytes,6,opt,name=creation_fees,json=creationFees,proto3" json:"creation_fees,omitempty"`       // Smart wallet creation fees (if needed)
+	// Total fees
+	TotalFees *FeeAmount `protobuf:"bytes,7,opt,name=total_fees,json=totalFees,proto3" json:"total_fees,omitempty"` // Sum of all fees
+	// Discounts and promotions
+	Discounts      []*FeeDiscount `protobuf:"bytes,8,rep,name=discounts,proto3" json:"discounts,omitempty"`                                 // Applied discounts
+	TotalDiscounts *FeeAmount     `protobuf:"bytes,9,opt,name=total_discounts,json=totalDiscounts,proto3" json:"total_discounts,omitempty"` // Total discount amount
+	FinalTotal     *FeeAmount     `protobuf:"bytes,10,opt,name=final_total,json=finalTotal,proto3" json:"final_total,omitempty"`            // Final total after discounts
+	// Estimation metadata
+	EstimatedAt         int64  `protobuf:"varint,11,opt,name=estimated_at,json=estimatedAt,proto3" json:"estimated_at,omitempty"`                             // Timestamp when estimation was performed
+	ChainId             string `protobuf:"bytes,12,opt,name=chain_id,json=chainId,proto3" json:"chain_id,omitempty"`                                          // Blockchain chain ID
+	PriceDataSource     string `protobuf:"bytes,13,opt,name=price_data_source,json=priceDataSource,proto3" json:"price_data_source,omitempty"`                // Source of price data ("coingecko", "chainlink", "cached")
+	PriceDataAgeSeconds int64  `protobuf:"varint,14,opt,name=price_data_age_seconds,json=priceDataAgeSeconds,proto3" json:"price_data_age_seconds,omitempty"` // Age of price data in seconds
+	// Warnings and recommendations
+	Warnings        []string `protobuf:"bytes,15,rep,name=warnings,proto3" json:"warnings,omitempty"`               // Warnings about fee estimation
+	Recommendations []string `protobuf:"bytes,16,rep,name=recommendations,proto3" json:"recommendations,omitempty"` // Recommendations for cost optimization
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *EstimateFeesResp) Reset() {
+	*x = EstimateFeesResp{}
+	mi := &file_avs_proto_msgTypes[76]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EstimateFeesResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EstimateFeesResp) ProtoMessage() {}
+
+func (x *EstimateFeesResp) ProtoReflect() protoreflect.Message {
+	mi := &file_avs_proto_msgTypes[76]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EstimateFeesResp.ProtoReflect.Descriptor instead.
+func (*EstimateFeesResp) Descriptor() ([]byte, []int) {
+	return file_avs_proto_rawDescGZIP(), []int{76}
+}
+
+func (x *EstimateFeesResp) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
+func (x *EstimateFeesResp) GetError() string {
+	if x != nil {
+		return x.Error
+	}
+	return ""
+}
+
+func (x *EstimateFeesResp) GetErrorCode() ErrorCode {
+	if x != nil {
+		return x.ErrorCode
+	}
+	return ErrorCode_ERROR_CODE_UNSPECIFIED
+}
+
+func (x *EstimateFeesResp) GetGasFees() *GasFeeBreakdown {
+	if x != nil {
+		return x.GasFees
+	}
+	return nil
+}
+
+func (x *EstimateFeesResp) GetAutomationFees() *AutomationFee {
+	if x != nil {
+		return x.AutomationFees
+	}
+	return nil
+}
+
+func (x *EstimateFeesResp) GetCreationFees() *SmartWalletCreationFee {
+	if x != nil {
+		return x.CreationFees
+	}
+	return nil
+}
+
+func (x *EstimateFeesResp) GetTotalFees() *FeeAmount {
+	if x != nil {
+		return x.TotalFees
+	}
+	return nil
+}
+
+func (x *EstimateFeesResp) GetDiscounts() []*FeeDiscount {
+	if x != nil {
+		return x.Discounts
+	}
+	return nil
+}
+
+func (x *EstimateFeesResp) GetTotalDiscounts() *FeeAmount {
+	if x != nil {
+		return x.TotalDiscounts
+	}
+	return nil
+}
+
+func (x *EstimateFeesResp) GetFinalTotal() *FeeAmount {
+	if x != nil {
+		return x.FinalTotal
+	}
+	return nil
+}
+
+func (x *EstimateFeesResp) GetEstimatedAt() int64 {
+	if x != nil {
+		return x.EstimatedAt
+	}
+	return 0
+}
+
+func (x *EstimateFeesResp) GetChainId() string {
+	if x != nil {
+		return x.ChainId
+	}
+	return ""
+}
+
+func (x *EstimateFeesResp) GetPriceDataSource() string {
+	if x != nil {
+		return x.PriceDataSource
+	}
+	return ""
+}
+
+func (x *EstimateFeesResp) GetPriceDataAgeSeconds() int64 {
+	if x != nil {
+		return x.PriceDataAgeSeconds
+	}
+	return 0
+}
+
+func (x *EstimateFeesResp) GetWarnings() []string {
+	if x != nil {
+		return x.Warnings
+	}
+	return nil
+}
+
+func (x *EstimateFeesResp) GetRecommendations() []string {
+	if x != nil {
+		return x.Recommendations
+	}
+	return nil
+}
+
 // EventCondition represents a condition to evaluate on decoded event data
 type EventCondition struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -5679,7 +6445,7 @@ type EventCondition struct {
 
 func (x *EventCondition) Reset() {
 	*x = EventCondition{}
-	mi := &file_avs_proto_msgTypes[69]
+	mi := &file_avs_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5691,7 +6457,7 @@ func (x *EventCondition) String() string {
 func (*EventCondition) ProtoMessage() {}
 
 func (x *EventCondition) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[69]
+	mi := &file_avs_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5704,7 +6470,7 @@ func (x *EventCondition) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EventCondition.ProtoReflect.Descriptor instead.
 func (*EventCondition) Descriptor() ([]byte, []int) {
-	return file_avs_proto_rawDescGZIP(), []int{69}
+	return file_avs_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *EventCondition) GetFieldName() string {
@@ -5744,7 +6510,7 @@ type FixedTimeTrigger_Config struct {
 
 func (x *FixedTimeTrigger_Config) Reset() {
 	*x = FixedTimeTrigger_Config{}
-	mi := &file_avs_proto_msgTypes[70]
+	mi := &file_avs_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5756,7 +6522,7 @@ func (x *FixedTimeTrigger_Config) String() string {
 func (*FixedTimeTrigger_Config) ProtoMessage() {}
 
 func (x *FixedTimeTrigger_Config) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[70]
+	mi := &file_avs_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5788,7 +6554,7 @@ type FixedTimeTrigger_Output struct {
 
 func (x *FixedTimeTrigger_Output) Reset() {
 	*x = FixedTimeTrigger_Output{}
-	mi := &file_avs_proto_msgTypes[71]
+	mi := &file_avs_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5800,7 +6566,7 @@ func (x *FixedTimeTrigger_Output) String() string {
 func (*FixedTimeTrigger_Output) ProtoMessage() {}
 
 func (x *FixedTimeTrigger_Output) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[71]
+	mi := &file_avs_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5832,7 +6598,7 @@ type CronTrigger_Config struct {
 
 func (x *CronTrigger_Config) Reset() {
 	*x = CronTrigger_Config{}
-	mi := &file_avs_proto_msgTypes[72]
+	mi := &file_avs_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5844,7 +6610,7 @@ func (x *CronTrigger_Config) String() string {
 func (*CronTrigger_Config) ProtoMessage() {}
 
 func (x *CronTrigger_Config) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[72]
+	mi := &file_avs_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5876,7 +6642,7 @@ type CronTrigger_Output struct {
 
 func (x *CronTrigger_Output) Reset() {
 	*x = CronTrigger_Output{}
-	mi := &file_avs_proto_msgTypes[73]
+	mi := &file_avs_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5888,7 +6654,7 @@ func (x *CronTrigger_Output) String() string {
 func (*CronTrigger_Output) ProtoMessage() {}
 
 func (x *CronTrigger_Output) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[73]
+	mi := &file_avs_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5920,7 +6686,7 @@ type BlockTrigger_Config struct {
 
 func (x *BlockTrigger_Config) Reset() {
 	*x = BlockTrigger_Config{}
-	mi := &file_avs_proto_msgTypes[74]
+	mi := &file_avs_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5932,7 +6698,7 @@ func (x *BlockTrigger_Config) String() string {
 func (*BlockTrigger_Config) ProtoMessage() {}
 
 func (x *BlockTrigger_Config) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[74]
+	mi := &file_avs_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5964,7 +6730,7 @@ type BlockTrigger_Output struct {
 
 func (x *BlockTrigger_Output) Reset() {
 	*x = BlockTrigger_Output{}
-	mi := &file_avs_proto_msgTypes[75]
+	mi := &file_avs_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5976,7 +6742,7 @@ func (x *BlockTrigger_Output) String() string {
 func (*BlockTrigger_Output) ProtoMessage() {}
 
 func (x *BlockTrigger_Output) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[75]
+	mi := &file_avs_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6033,7 +6799,7 @@ type EventTrigger_Query struct {
 
 func (x *EventTrigger_Query) Reset() {
 	*x = EventTrigger_Query{}
-	mi := &file_avs_proto_msgTypes[76]
+	mi := &file_avs_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6045,7 +6811,7 @@ func (x *EventTrigger_Query) String() string {
 func (*EventTrigger_Query) ProtoMessage() {}
 
 func (x *EventTrigger_Query) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[76]
+	mi := &file_avs_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6116,7 +6882,7 @@ type EventTrigger_MethodCall struct {
 
 func (x *EventTrigger_MethodCall) Reset() {
 	*x = EventTrigger_MethodCall{}
-	mi := &file_avs_proto_msgTypes[77]
+	mi := &file_avs_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6128,7 +6894,7 @@ func (x *EventTrigger_MethodCall) String() string {
 func (*EventTrigger_MethodCall) ProtoMessage() {}
 
 func (x *EventTrigger_MethodCall) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[77]
+	mi := &file_avs_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6182,7 +6948,7 @@ type EventTrigger_Topics struct {
 
 func (x *EventTrigger_Topics) Reset() {
 	*x = EventTrigger_Topics{}
-	mi := &file_avs_proto_msgTypes[78]
+	mi := &file_avs_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6194,7 +6960,7 @@ func (x *EventTrigger_Topics) String() string {
 func (*EventTrigger_Topics) ProtoMessage() {}
 
 func (x *EventTrigger_Topics) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[78]
+	mi := &file_avs_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6228,7 +6994,7 @@ type EventTrigger_Config struct {
 
 func (x *EventTrigger_Config) Reset() {
 	*x = EventTrigger_Config{}
-	mi := &file_avs_proto_msgTypes[79]
+	mi := &file_avs_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6240,7 +7006,7 @@ func (x *EventTrigger_Config) String() string {
 func (*EventTrigger_Config) ProtoMessage() {}
 
 func (x *EventTrigger_Config) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[79]
+	mi := &file_avs_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6272,7 +7038,7 @@ type EventTrigger_Output struct {
 
 func (x *EventTrigger_Output) Reset() {
 	*x = EventTrigger_Output{}
-	mi := &file_avs_proto_msgTypes[80]
+	mi := &file_avs_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6284,7 +7050,7 @@ func (x *EventTrigger_Output) String() string {
 func (*EventTrigger_Output) ProtoMessage() {}
 
 func (x *EventTrigger_Output) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[80]
+	mi := &file_avs_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6321,7 +7087,7 @@ type ManualTrigger_Config struct {
 
 func (x *ManualTrigger_Config) Reset() {
 	*x = ManualTrigger_Config{}
-	mi := &file_avs_proto_msgTypes[81]
+	mi := &file_avs_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6333,7 +7099,7 @@ func (x *ManualTrigger_Config) String() string {
 func (*ManualTrigger_Config) ProtoMessage() {}
 
 func (x *ManualTrigger_Config) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[81]
+	mi := &file_avs_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6380,7 +7146,7 @@ type ManualTrigger_Output struct {
 
 func (x *ManualTrigger_Output) Reset() {
 	*x = ManualTrigger_Output{}
-	mi := &file_avs_proto_msgTypes[82]
+	mi := &file_avs_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6392,7 +7158,7 @@ func (x *ManualTrigger_Output) String() string {
 func (*ManualTrigger_Output) ProtoMessage() {}
 
 func (x *ManualTrigger_Output) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[82]
+	mi := &file_avs_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6425,7 +7191,7 @@ type ETHTransferNode_Config struct {
 
 func (x *ETHTransferNode_Config) Reset() {
 	*x = ETHTransferNode_Config{}
-	mi := &file_avs_proto_msgTypes[85]
+	mi := &file_avs_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6437,7 +7203,7 @@ func (x *ETHTransferNode_Config) String() string {
 func (*ETHTransferNode_Config) ProtoMessage() {}
 
 func (x *ETHTransferNode_Config) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[85]
+	mi := &file_avs_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6476,7 +7242,7 @@ type ETHTransferNode_Output struct {
 
 func (x *ETHTransferNode_Output) Reset() {
 	*x = ETHTransferNode_Output{}
-	mi := &file_avs_proto_msgTypes[86]
+	mi := &file_avs_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6488,7 +7254,7 @@ func (x *ETHTransferNode_Output) String() string {
 func (*ETHTransferNode_Output) ProtoMessage() {}
 
 func (x *ETHTransferNode_Output) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[86]
+	mi := &file_avs_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6525,7 +7291,7 @@ type ContractWriteNode_Config struct {
 
 func (x *ContractWriteNode_Config) Reset() {
 	*x = ContractWriteNode_Config{}
-	mi := &file_avs_proto_msgTypes[87]
+	mi := &file_avs_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6537,7 +7303,7 @@ func (x *ContractWriteNode_Config) String() string {
 func (*ContractWriteNode_Config) ProtoMessage() {}
 
 func (x *ContractWriteNode_Config) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[87]
+	mi := &file_avs_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6593,7 +7359,7 @@ type ContractWriteNode_MethodCall struct {
 
 func (x *ContractWriteNode_MethodCall) Reset() {
 	*x = ContractWriteNode_MethodCall{}
-	mi := &file_avs_proto_msgTypes[88]
+	mi := &file_avs_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6605,7 +7371,7 @@ func (x *ContractWriteNode_MethodCall) String() string {
 func (*ContractWriteNode_MethodCall) ProtoMessage() {}
 
 func (x *ContractWriteNode_MethodCall) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[88]
+	mi := &file_avs_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6660,7 +7426,7 @@ type ContractWriteNode_Output struct {
 
 func (x *ContractWriteNode_Output) Reset() {
 	*x = ContractWriteNode_Output{}
-	mi := &file_avs_proto_msgTypes[89]
+	mi := &file_avs_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6672,7 +7438,7 @@ func (x *ContractWriteNode_Output) String() string {
 func (*ContractWriteNode_Output) ProtoMessage() {}
 
 func (x *ContractWriteNode_Output) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[89]
+	mi := &file_avs_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6710,7 +7476,7 @@ type ContractWriteNode_MethodResult struct {
 
 func (x *ContractWriteNode_MethodResult) Reset() {
 	*x = ContractWriteNode_MethodResult{}
-	mi := &file_avs_proto_msgTypes[90]
+	mi := &file_avs_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6722,7 +7488,7 @@ func (x *ContractWriteNode_MethodResult) String() string {
 func (*ContractWriteNode_MethodResult) ProtoMessage() {}
 
 func (x *ContractWriteNode_MethodResult) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[90]
+	mi := &file_avs_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6799,7 +7565,7 @@ type ContractReadNode_MethodCall struct {
 
 func (x *ContractReadNode_MethodCall) Reset() {
 	*x = ContractReadNode_MethodCall{}
-	mi := &file_avs_proto_msgTypes[91]
+	mi := &file_avs_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6811,7 +7577,7 @@ func (x *ContractReadNode_MethodCall) String() string {
 func (*ContractReadNode_MethodCall) ProtoMessage() {}
 
 func (x *ContractReadNode_MethodCall) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[91]
+	mi := &file_avs_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6868,7 +7634,7 @@ type ContractReadNode_Config struct {
 
 func (x *ContractReadNode_Config) Reset() {
 	*x = ContractReadNode_Config{}
-	mi := &file_avs_proto_msgTypes[92]
+	mi := &file_avs_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6880,7 +7646,7 @@ func (x *ContractReadNode_Config) String() string {
 func (*ContractReadNode_Config) ProtoMessage() {}
 
 func (x *ContractReadNode_Config) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[92]
+	mi := &file_avs_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6930,7 +7696,7 @@ type ContractReadNode_MethodResult struct {
 
 func (x *ContractReadNode_MethodResult) Reset() {
 	*x = ContractReadNode_MethodResult{}
-	mi := &file_avs_proto_msgTypes[93]
+	mi := &file_avs_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6942,7 +7708,7 @@ func (x *ContractReadNode_MethodResult) String() string {
 func (*ContractReadNode_MethodResult) ProtoMessage() {}
 
 func (x *ContractReadNode_MethodResult) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[93]
+	mi := &file_avs_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6997,7 +7763,7 @@ type ContractReadNode_Output struct {
 
 func (x *ContractReadNode_Output) Reset() {
 	*x = ContractReadNode_Output{}
-	mi := &file_avs_proto_msgTypes[94]
+	mi := &file_avs_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7009,7 +7775,7 @@ func (x *ContractReadNode_Output) String() string {
 func (*ContractReadNode_Output) ProtoMessage() {}
 
 func (x *ContractReadNode_Output) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[94]
+	mi := &file_avs_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7044,7 +7810,7 @@ type ContractReadNode_MethodResult_StructuredField struct {
 
 func (x *ContractReadNode_MethodResult_StructuredField) Reset() {
 	*x = ContractReadNode_MethodResult_StructuredField{}
-	mi := &file_avs_proto_msgTypes[95]
+	mi := &file_avs_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7056,7 +7822,7 @@ func (x *ContractReadNode_MethodResult_StructuredField) String() string {
 func (*ContractReadNode_MethodResult_StructuredField) ProtoMessage() {}
 
 func (x *ContractReadNode_MethodResult_StructuredField) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[95]
+	mi := &file_avs_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7105,7 +7871,7 @@ type GraphQLQueryNode_Config struct {
 
 func (x *GraphQLQueryNode_Config) Reset() {
 	*x = GraphQLQueryNode_Config{}
-	mi := &file_avs_proto_msgTypes[96]
+	mi := &file_avs_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7117,7 +7883,7 @@ func (x *GraphQLQueryNode_Config) String() string {
 func (*GraphQLQueryNode_Config) ProtoMessage() {}
 
 func (x *GraphQLQueryNode_Config) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[96]
+	mi := &file_avs_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7165,7 +7931,7 @@ type GraphQLQueryNode_Output struct {
 
 func (x *GraphQLQueryNode_Output) Reset() {
 	*x = GraphQLQueryNode_Output{}
-	mi := &file_avs_proto_msgTypes[97]
+	mi := &file_avs_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7177,7 +7943,7 @@ func (x *GraphQLQueryNode_Output) String() string {
 func (*GraphQLQueryNode_Output) ProtoMessage() {}
 
 func (x *GraphQLQueryNode_Output) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[97]
+	mi := &file_avs_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7212,7 +7978,7 @@ type RestAPINode_Config struct {
 
 func (x *RestAPINode_Config) Reset() {
 	*x = RestAPINode_Config{}
-	mi := &file_avs_proto_msgTypes[99]
+	mi := &file_avs_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7224,7 +7990,7 @@ func (x *RestAPINode_Config) String() string {
 func (*RestAPINode_Config) ProtoMessage() {}
 
 func (x *RestAPINode_Config) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[99]
+	mi := &file_avs_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7278,7 +8044,7 @@ type RestAPINode_Output struct {
 
 func (x *RestAPINode_Output) Reset() {
 	*x = RestAPINode_Output{}
-	mi := &file_avs_proto_msgTypes[100]
+	mi := &file_avs_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7290,7 +8056,7 @@ func (x *RestAPINode_Output) String() string {
 func (*RestAPINode_Output) ProtoMessage() {}
 
 func (x *RestAPINode_Output) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[100]
+	mi := &file_avs_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7323,7 +8089,7 @@ type CustomCodeNode_Config struct {
 
 func (x *CustomCodeNode_Config) Reset() {
 	*x = CustomCodeNode_Config{}
-	mi := &file_avs_proto_msgTypes[102]
+	mi := &file_avs_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7335,7 +8101,7 @@ func (x *CustomCodeNode_Config) String() string {
 func (*CustomCodeNode_Config) ProtoMessage() {}
 
 func (x *CustomCodeNode_Config) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[102]
+	mi := &file_avs_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7375,7 +8141,7 @@ type CustomCodeNode_Output struct {
 
 func (x *CustomCodeNode_Output) Reset() {
 	*x = CustomCodeNode_Output{}
-	mi := &file_avs_proto_msgTypes[103]
+	mi := &file_avs_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7387,7 +8153,7 @@ func (x *CustomCodeNode_Output) String() string {
 func (*CustomCodeNode_Output) ProtoMessage() {}
 
 func (x *CustomCodeNode_Output) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[103]
+	mi := &file_avs_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7421,7 +8187,7 @@ type BranchNode_Condition struct {
 
 func (x *BranchNode_Condition) Reset() {
 	*x = BranchNode_Condition{}
-	mi := &file_avs_proto_msgTypes[104]
+	mi := &file_avs_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7433,7 +8199,7 @@ func (x *BranchNode_Condition) String() string {
 func (*BranchNode_Condition) ProtoMessage() {}
 
 func (x *BranchNode_Condition) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[104]
+	mi := &file_avs_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7479,7 +8245,7 @@ type BranchNode_Config struct {
 
 func (x *BranchNode_Config) Reset() {
 	*x = BranchNode_Config{}
-	mi := &file_avs_proto_msgTypes[105]
+	mi := &file_avs_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7491,7 +8257,7 @@ func (x *BranchNode_Config) String() string {
 func (*BranchNode_Config) ProtoMessage() {}
 
 func (x *BranchNode_Config) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[105]
+	mi := &file_avs_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7526,7 +8292,7 @@ type BranchNode_Output struct {
 
 func (x *BranchNode_Output) Reset() {
 	*x = BranchNode_Output{}
-	mi := &file_avs_proto_msgTypes[106]
+	mi := &file_avs_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7538,7 +8304,7 @@ func (x *BranchNode_Output) String() string {
 func (*BranchNode_Output) ProtoMessage() {}
 
 func (x *BranchNode_Output) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[106]
+	mi := &file_avs_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7574,7 +8340,7 @@ type FilterNode_Config struct {
 
 func (x *FilterNode_Config) Reset() {
 	*x = FilterNode_Config{}
-	mi := &file_avs_proto_msgTypes[107]
+	mi := &file_avs_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7586,7 +8352,7 @@ func (x *FilterNode_Config) String() string {
 func (*FilterNode_Config) ProtoMessage() {}
 
 func (x *FilterNode_Config) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[107]
+	mi := &file_avs_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7626,7 +8392,7 @@ type FilterNode_Output struct {
 
 func (x *FilterNode_Output) Reset() {
 	*x = FilterNode_Output{}
-	mi := &file_avs_proto_msgTypes[108]
+	mi := &file_avs_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7638,7 +8404,7 @@ func (x *FilterNode_Output) String() string {
 func (*FilterNode_Output) ProtoMessage() {}
 
 func (x *FilterNode_Output) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[108]
+	mi := &file_avs_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7678,7 +8444,7 @@ type LoopNode_Config struct {
 
 func (x *LoopNode_Config) Reset() {
 	*x = LoopNode_Config{}
-	mi := &file_avs_proto_msgTypes[109]
+	mi := &file_avs_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7690,7 +8456,7 @@ func (x *LoopNode_Config) String() string {
 func (*LoopNode_Config) ProtoMessage() {}
 
 func (x *LoopNode_Config) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[109]
+	mi := &file_avs_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7743,7 +8509,7 @@ type LoopNode_Output struct {
 
 func (x *LoopNode_Output) Reset() {
 	*x = LoopNode_Output{}
-	mi := &file_avs_proto_msgTypes[110]
+	mi := &file_avs_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7755,7 +8521,7 @@ func (x *LoopNode_Output) String() string {
 func (*LoopNode_Output) ProtoMessage() {}
 
 func (x *LoopNode_Output) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[110]
+	mi := &file_avs_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7826,7 +8592,7 @@ type Execution_Step struct {
 
 func (x *Execution_Step) Reset() {
 	*x = Execution_Step{}
-	mi := &file_avs_proto_msgTypes[111]
+	mi := &file_avs_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7838,7 +8604,7 @@ func (x *Execution_Step) String() string {
 func (*Execution_Step) ProtoMessage() {}
 
 func (x *Execution_Step) ProtoReflect() protoreflect.Message {
-	mi := &file_avs_proto_msgTypes[111]
+	mi := &file_avs_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8776,7 +9542,86 @@ const file_avs_proto_rawDesc = "" +
 	"\x0finput_variables\x18\x06 \x03(\v2/.aggregator.SimulateTaskReq.InputVariablesEntryR\x0einputVariables\x1aY\n" +
 	"\x13InputVariablesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12,\n" +
-	"\x05value\x18\x02 \x01(\v2\x16.google.protobuf.ValueR\x05value:\x028\x01\"\x80\x01\n" +
+	"\x05value\x18\x02 \x01(\v2\x16.google.protobuf.ValueR\x05value:\x028\x01\"\xca\x03\n" +
+	"\x0fEstimateFeesReq\x121\n" +
+	"\atrigger\x18\x01 \x01(\v2\x17.aggregator.TaskTriggerR\atrigger\x12*\n" +
+	"\x05nodes\x18\x02 \x03(\v2\x14.aggregator.TaskNodeR\x05nodes\x12*\n" +
+	"\x05edges\x18\x03 \x03(\v2\x14.aggregator.TaskEdgeR\x05edges\x12\x1d\n" +
+	"\n" +
+	"created_at\x18\x04 \x01(\x03R\tcreatedAt\x12\x1b\n" +
+	"\texpire_at\x18\x05 \x01(\x03R\bexpireAt\x12#\n" +
+	"\rmax_execution\x18\x06 \x01(\x03R\fmaxExecution\x12\x16\n" +
+	"\x06runner\x18\a \x01(\tR\x06runner\x12X\n" +
+	"\x0finput_variables\x18\b \x03(\v2/.aggregator.EstimateFeesReq.InputVariablesEntryR\x0einputVariables\x1aY\n" +
+	"\x13InputVariablesEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12,\n" +
+	"\x05value\x18\x02 \x01(\v2\x16.google.protobuf.ValueR\x05value:\x028\x01\"\xb2\x01\n" +
+	"\tFeeAmount\x12.\n" +
+	"\x13native_token_amount\x18\x01 \x01(\tR\x11nativeTokenAmount\x12.\n" +
+	"\x13native_token_symbol\x18\x02 \x01(\tR\x11nativeTokenSymbol\x12\x1d\n" +
+	"\n" +
+	"usd_amount\x18\x03 \x01(\tR\tusdAmount\x12&\n" +
+	"\x0fap_token_amount\x18\x04 \x01(\tR\rapTokenAmount\"\xb7\x02\n" +
+	"\x0fGasFeeBreakdown\x12;\n" +
+	"\x0etotal_gas_fees\x18\x01 \x01(\v2\x15.aggregator.FeeAmountR\ftotalGasFees\x12;\n" +
+	"\n" +
+	"operations\x18\x02 \x03(\v2\x1b.aggregator.GasOperationFeeR\n" +
+	"operations\x12$\n" +
+	"\x0egas_price_gwei\x18\x03 \x01(\tR\fgasPriceGwei\x12&\n" +
+	"\x0ftotal_gas_units\x18\x04 \x01(\tR\rtotalGasUnits\x12/\n" +
+	"\x13estimation_accurate\x18\x05 \x01(\bR\x12estimationAccurate\x12+\n" +
+	"\x11estimation_method\x18\x06 \x01(\tR\x10estimationMethod\"\xb8\x01\n" +
+	"\x0fGasOperationFee\x12%\n" +
+	"\x0eoperation_type\x18\x01 \x01(\tR\roperationType\x12\x17\n" +
+	"\anode_id\x18\x02 \x01(\tR\x06nodeId\x12\x1f\n" +
+	"\vmethod_name\x18\x03 \x01(\tR\n" +
+	"methodName\x12'\n" +
+	"\x03fee\x18\x04 \x01(\v2\x15.aggregator.FeeAmountR\x03fee\x12\x1b\n" +
+	"\tgas_units\x18\x05 \x01(\tR\bgasUnits\"\xe6\x01\n" +
+	"\x16SmartWalletCreationFee\x12+\n" +
+	"\x11creation_required\x18\x01 \x01(\bR\x10creationRequired\x128\n" +
+	"\fcreation_fee\x18\x02 \x01(\v2\x15.aggregator.FeeAmountR\vcreationFee\x12>\n" +
+	"\x0finitial_funding\x18\x03 \x01(\v2\x15.aggregator.FeeAmountR\x0einitialFunding\x12%\n" +
+	"\x0ewallet_address\x18\x04 \x01(\tR\rwalletAddress\"\xf2\x02\n" +
+	"\rAutomationFee\x120\n" +
+	"\bbase_fee\x18\x01 \x01(\v2\x15.aggregator.FeeAmountR\abaseFee\x12<\n" +
+	"\x0emonitoring_fee\x18\x02 \x01(\v2\x15.aggregator.FeeAmountR\rmonitoringFee\x12:\n" +
+	"\rexecution_fee\x18\x03 \x01(\v2\x15.aggregator.FeeAmountR\fexecutionFee\x12!\n" +
+	"\ftrigger_type\x18\x04 \x01(\tR\vtriggerType\x121\n" +
+	"\x14estimated_executions\x18\x05 \x01(\x03R\x13estimatedExecutions\x12)\n" +
+	"\x10duration_minutes\x18\x06 \x01(\x03R\x0fdurationMinutes\x124\n" +
+	"\x16fee_calculation_method\x18\a \x01(\tR\x14feeCalculationMethod\"\x9e\x02\n" +
+	"\vFeeDiscount\x12#\n" +
+	"\rdiscount_type\x18\x01 \x01(\tR\fdiscountType\x12#\n" +
+	"\rdiscount_name\x18\x02 \x01(\tR\fdiscountName\x12\x1d\n" +
+	"\n" +
+	"applies_to\x18\x03 \x01(\tR\tappliesTo\x12/\n" +
+	"\x13discount_percentage\x18\x04 \x01(\x02R\x12discountPercentage\x12>\n" +
+	"\x0fdiscount_amount\x18\x05 \x01(\v2\x15.aggregator.FeeAmountR\x0ediscountAmount\x12\x1f\n" +
+	"\vexpiry_date\x18\x06 \x01(\tR\n" +
+	"expiryDate\x12\x14\n" +
+	"\x05terms\x18\a \x01(\tR\x05terms\"\x87\x06\n" +
+	"\x10EstimateFeesResp\x12\x18\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x14\n" +
+	"\x05error\x18\x02 \x01(\tR\x05error\x124\n" +
+	"\n" +
+	"error_code\x18\x03 \x01(\x0e2\x15.aggregator.ErrorCodeR\terrorCode\x126\n" +
+	"\bgas_fees\x18\x04 \x01(\v2\x1b.aggregator.GasFeeBreakdownR\agasFees\x12B\n" +
+	"\x0fautomation_fees\x18\x05 \x01(\v2\x19.aggregator.AutomationFeeR\x0eautomationFees\x12G\n" +
+	"\rcreation_fees\x18\x06 \x01(\v2\".aggregator.SmartWalletCreationFeeR\fcreationFees\x124\n" +
+	"\n" +
+	"total_fees\x18\a \x01(\v2\x15.aggregator.FeeAmountR\ttotalFees\x125\n" +
+	"\tdiscounts\x18\b \x03(\v2\x17.aggregator.FeeDiscountR\tdiscounts\x12>\n" +
+	"\x0ftotal_discounts\x18\t \x01(\v2\x15.aggregator.FeeAmountR\x0etotalDiscounts\x126\n" +
+	"\vfinal_total\x18\n" +
+	" \x01(\v2\x15.aggregator.FeeAmountR\n" +
+	"finalTotal\x12!\n" +
+	"\festimated_at\x18\v \x01(\x03R\vestimatedAt\x12\x19\n" +
+	"\bchain_id\x18\f \x01(\tR\achainId\x12*\n" +
+	"\x11price_data_source\x18\r \x01(\tR\x0fpriceDataSource\x123\n" +
+	"\x16price_data_age_seconds\x18\x0e \x01(\x03R\x13priceDataAgeSeconds\x12\x1a\n" +
+	"\bwarnings\x18\x0f \x03(\tR\bwarnings\x12(\n" +
+	"\x0frecommendations\x18\x10 \x03(\tR\x0frecommendations\"\x80\x01\n" +
 	"\x0eEventCondition\x12\x1d\n" +
 	"\n" +
 	"field_name\x18\x01 \x01(\tR\tfieldName\x12\x1a\n" +
@@ -8862,7 +9707,7 @@ const file_avs_proto_rawDesc = "" +
 	"\x18EXECUTION_STATUS_PENDING\x10\x01\x12\x1c\n" +
 	"\x18EXECUTION_STATUS_SUCCESS\x10\x02\x12\x1b\n" +
 	"\x17EXECUTION_STATUS_FAILED\x10\x03\x12$\n" +
-	" EXECUTION_STATUS_PARTIAL_SUCCESS\x10\x042\xf6\x0f\n" +
+	" EXECUTION_STATUS_PARTIAL_SUCCESS\x10\x042\xc1\x10\n" +
 	"\n" +
 	"Aggregator\x126\n" +
 	"\x06GetKey\x12\x15.aggregator.GetKeyReq\x1a\x13.aggregator.KeyResp\"\x00\x12]\n" +
@@ -8895,7 +9740,8 @@ const file_avs_proto_rawDesc = "" +
 	"\n" +
 	"RunTrigger\x12\x19.aggregator.RunTriggerReq\x1a\x1a.aggregator.RunTriggerResp\x12B\n" +
 	"\fSimulateTask\x12\x1b.aggregator.SimulateTaskReq\x1a\x15.aggregator.Execution\x12U\n" +
-	"\x10GetTokenMetadata\x12\x1f.aggregator.GetTokenMetadataReq\x1a .aggregator.GetTokenMetadataRespB\fZ\n" +
+	"\x10GetTokenMetadata\x12\x1f.aggregator.GetTokenMetadataReq\x1a .aggregator.GetTokenMetadataResp\x12I\n" +
+	"\fEstimateFees\x12\x1b.aggregator.EstimateFeesReq\x1a\x1c.aggregator.EstimateFeesRespB\fZ\n" +
 	"./avsprotob\x06proto3"
 
 var (
@@ -8911,7 +9757,7 @@ func file_avs_proto_rawDescGZIP() []byte {
 }
 
 var file_avs_proto_enumTypes = make([]protoimpl.EnumInfo, 7)
-var file_avs_proto_msgTypes = make([]protoimpl.MessageInfo, 119)
+var file_avs_proto_msgTypes = make([]protoimpl.MessageInfo, 128)
 var file_avs_proto_goTypes = []any{
 	(TriggerType)(0),                                      // 0: aggregator.TriggerType
 	(NodeType)(0),                                         // 1: aggregator.NodeType
@@ -8989,86 +9835,95 @@ var file_avs_proto_goTypes = []any{
 	(*RunTriggerReq)(nil),                                 // 73: aggregator.RunTriggerReq
 	(*RunTriggerResp)(nil),                                // 74: aggregator.RunTriggerResp
 	(*SimulateTaskReq)(nil),                               // 75: aggregator.SimulateTaskReq
-	(*EventCondition)(nil),                                // 76: aggregator.EventCondition
-	(*FixedTimeTrigger_Config)(nil),                       // 77: aggregator.FixedTimeTrigger.Config
-	(*FixedTimeTrigger_Output)(nil),                       // 78: aggregator.FixedTimeTrigger.Output
-	(*CronTrigger_Config)(nil),                            // 79: aggregator.CronTrigger.Config
-	(*CronTrigger_Output)(nil),                            // 80: aggregator.CronTrigger.Output
-	(*BlockTrigger_Config)(nil),                           // 81: aggregator.BlockTrigger.Config
-	(*BlockTrigger_Output)(nil),                           // 82: aggregator.BlockTrigger.Output
-	(*EventTrigger_Query)(nil),                            // 83: aggregator.EventTrigger.Query
-	(*EventTrigger_MethodCall)(nil),                       // 84: aggregator.EventTrigger.MethodCall
-	(*EventTrigger_Topics)(nil),                           // 85: aggregator.EventTrigger.Topics
-	(*EventTrigger_Config)(nil),                           // 86: aggregator.EventTrigger.Config
-	(*EventTrigger_Output)(nil),                           // 87: aggregator.EventTrigger.Output
-	(*ManualTrigger_Config)(nil),                          // 88: aggregator.ManualTrigger.Config
-	(*ManualTrigger_Output)(nil),                          // 89: aggregator.ManualTrigger.Output
-	nil,                                                   // 90: aggregator.ManualTrigger.Config.HeadersEntry
-	nil,                                                   // 91: aggregator.ManualTrigger.Config.PathParamsEntry
-	(*ETHTransferNode_Config)(nil),                        // 92: aggregator.ETHTransferNode.Config
-	(*ETHTransferNode_Output)(nil),                        // 93: aggregator.ETHTransferNode.Output
-	(*ContractWriteNode_Config)(nil),                      // 94: aggregator.ContractWriteNode.Config
-	(*ContractWriteNode_MethodCall)(nil),                  // 95: aggregator.ContractWriteNode.MethodCall
-	(*ContractWriteNode_Output)(nil),                      // 96: aggregator.ContractWriteNode.Output
-	(*ContractWriteNode_MethodResult)(nil),                // 97: aggregator.ContractWriteNode.MethodResult
-	(*ContractReadNode_MethodCall)(nil),                   // 98: aggregator.ContractReadNode.MethodCall
-	(*ContractReadNode_Config)(nil),                       // 99: aggregator.ContractReadNode.Config
-	(*ContractReadNode_MethodResult)(nil),                 // 100: aggregator.ContractReadNode.MethodResult
-	(*ContractReadNode_Output)(nil),                       // 101: aggregator.ContractReadNode.Output
-	(*ContractReadNode_MethodResult_StructuredField)(nil), // 102: aggregator.ContractReadNode.MethodResult.StructuredField
-	(*GraphQLQueryNode_Config)(nil),                       // 103: aggregator.GraphQLQueryNode.Config
-	(*GraphQLQueryNode_Output)(nil),                       // 104: aggregator.GraphQLQueryNode.Output
-	nil,                                                   // 105: aggregator.GraphQLQueryNode.Config.VariablesEntry
-	(*RestAPINode_Config)(nil),                            // 106: aggregator.RestAPINode.Config
-	(*RestAPINode_Output)(nil),                            // 107: aggregator.RestAPINode.Output
-	nil,                                                   // 108: aggregator.RestAPINode.Config.HeadersEntry
-	(*CustomCodeNode_Config)(nil),                         // 109: aggregator.CustomCodeNode.Config
-	(*CustomCodeNode_Output)(nil),                         // 110: aggregator.CustomCodeNode.Output
-	(*BranchNode_Condition)(nil),                          // 111: aggregator.BranchNode.Condition
-	(*BranchNode_Config)(nil),                             // 112: aggregator.BranchNode.Config
-	(*BranchNode_Output)(nil),                             // 113: aggregator.BranchNode.Output
-	(*FilterNode_Config)(nil),                             // 114: aggregator.FilterNode.Config
-	(*FilterNode_Output)(nil),                             // 115: aggregator.FilterNode.Output
-	(*LoopNode_Config)(nil),                               // 116: aggregator.LoopNode.Config
-	(*LoopNode_Output)(nil),                               // 117: aggregator.LoopNode.Output
-	(*Execution_Step)(nil),                                // 118: aggregator.Execution.Step
-	nil,                                                   // 119: aggregator.Task.InputVariablesEntry
-	nil,                                                   // 120: aggregator.CreateTaskReq.InputVariablesEntry
-	nil,                                                   // 121: aggregator.RunNodeWithInputsReq.NodeConfigEntry
-	nil,                                                   // 122: aggregator.RunNodeWithInputsReq.InputVariablesEntry
-	nil,                                                   // 123: aggregator.RunTriggerReq.TriggerConfigEntry
-	nil,                                                   // 124: aggregator.RunTriggerReq.TriggerInputEntry
-	nil,                                                   // 125: aggregator.SimulateTaskReq.InputVariablesEntry
-	(*structpb.Value)(nil),                                // 126: google.protobuf.Value
+	(*EstimateFeesReq)(nil),                               // 76: aggregator.EstimateFeesReq
+	(*FeeAmount)(nil),                                     // 77: aggregator.FeeAmount
+	(*GasFeeBreakdown)(nil),                               // 78: aggregator.GasFeeBreakdown
+	(*GasOperationFee)(nil),                               // 79: aggregator.GasOperationFee
+	(*SmartWalletCreationFee)(nil),                        // 80: aggregator.SmartWalletCreationFee
+	(*AutomationFee)(nil),                                 // 81: aggregator.AutomationFee
+	(*FeeDiscount)(nil),                                   // 82: aggregator.FeeDiscount
+	(*EstimateFeesResp)(nil),                              // 83: aggregator.EstimateFeesResp
+	(*EventCondition)(nil),                                // 84: aggregator.EventCondition
+	(*FixedTimeTrigger_Config)(nil),                       // 85: aggregator.FixedTimeTrigger.Config
+	(*FixedTimeTrigger_Output)(nil),                       // 86: aggregator.FixedTimeTrigger.Output
+	(*CronTrigger_Config)(nil),                            // 87: aggregator.CronTrigger.Config
+	(*CronTrigger_Output)(nil),                            // 88: aggregator.CronTrigger.Output
+	(*BlockTrigger_Config)(nil),                           // 89: aggregator.BlockTrigger.Config
+	(*BlockTrigger_Output)(nil),                           // 90: aggregator.BlockTrigger.Output
+	(*EventTrigger_Query)(nil),                            // 91: aggregator.EventTrigger.Query
+	(*EventTrigger_MethodCall)(nil),                       // 92: aggregator.EventTrigger.MethodCall
+	(*EventTrigger_Topics)(nil),                           // 93: aggregator.EventTrigger.Topics
+	(*EventTrigger_Config)(nil),                           // 94: aggregator.EventTrigger.Config
+	(*EventTrigger_Output)(nil),                           // 95: aggregator.EventTrigger.Output
+	(*ManualTrigger_Config)(nil),                          // 96: aggregator.ManualTrigger.Config
+	(*ManualTrigger_Output)(nil),                          // 97: aggregator.ManualTrigger.Output
+	nil,                                                   // 98: aggregator.ManualTrigger.Config.HeadersEntry
+	nil,                                                   // 99: aggregator.ManualTrigger.Config.PathParamsEntry
+	(*ETHTransferNode_Config)(nil),                        // 100: aggregator.ETHTransferNode.Config
+	(*ETHTransferNode_Output)(nil),                        // 101: aggregator.ETHTransferNode.Output
+	(*ContractWriteNode_Config)(nil),                      // 102: aggregator.ContractWriteNode.Config
+	(*ContractWriteNode_MethodCall)(nil),                  // 103: aggregator.ContractWriteNode.MethodCall
+	(*ContractWriteNode_Output)(nil),                      // 104: aggregator.ContractWriteNode.Output
+	(*ContractWriteNode_MethodResult)(nil),                // 105: aggregator.ContractWriteNode.MethodResult
+	(*ContractReadNode_MethodCall)(nil),                   // 106: aggregator.ContractReadNode.MethodCall
+	(*ContractReadNode_Config)(nil),                       // 107: aggregator.ContractReadNode.Config
+	(*ContractReadNode_MethodResult)(nil),                 // 108: aggregator.ContractReadNode.MethodResult
+	(*ContractReadNode_Output)(nil),                       // 109: aggregator.ContractReadNode.Output
+	(*ContractReadNode_MethodResult_StructuredField)(nil), // 110: aggregator.ContractReadNode.MethodResult.StructuredField
+	(*GraphQLQueryNode_Config)(nil),                       // 111: aggregator.GraphQLQueryNode.Config
+	(*GraphQLQueryNode_Output)(nil),                       // 112: aggregator.GraphQLQueryNode.Output
+	nil,                                                   // 113: aggregator.GraphQLQueryNode.Config.VariablesEntry
+	(*RestAPINode_Config)(nil),                            // 114: aggregator.RestAPINode.Config
+	(*RestAPINode_Output)(nil),                            // 115: aggregator.RestAPINode.Output
+	nil,                                                   // 116: aggregator.RestAPINode.Config.HeadersEntry
+	(*CustomCodeNode_Config)(nil),                         // 117: aggregator.CustomCodeNode.Config
+	(*CustomCodeNode_Output)(nil),                         // 118: aggregator.CustomCodeNode.Output
+	(*BranchNode_Condition)(nil),                          // 119: aggregator.BranchNode.Condition
+	(*BranchNode_Config)(nil),                             // 120: aggregator.BranchNode.Config
+	(*BranchNode_Output)(nil),                             // 121: aggregator.BranchNode.Output
+	(*FilterNode_Config)(nil),                             // 122: aggregator.FilterNode.Config
+	(*FilterNode_Output)(nil),                             // 123: aggregator.FilterNode.Output
+	(*LoopNode_Config)(nil),                               // 124: aggregator.LoopNode.Config
+	(*LoopNode_Output)(nil),                               // 125: aggregator.LoopNode.Output
+	(*Execution_Step)(nil),                                // 126: aggregator.Execution.Step
+	nil,                                                   // 127: aggregator.Task.InputVariablesEntry
+	nil,                                                   // 128: aggregator.CreateTaskReq.InputVariablesEntry
+	nil,                                                   // 129: aggregator.RunNodeWithInputsReq.NodeConfigEntry
+	nil,                                                   // 130: aggregator.RunNodeWithInputsReq.InputVariablesEntry
+	nil,                                                   // 131: aggregator.RunTriggerReq.TriggerConfigEntry
+	nil,                                                   // 132: aggregator.RunTriggerReq.TriggerInputEntry
+	nil,                                                   // 133: aggregator.SimulateTaskReq.InputVariablesEntry
+	nil,                                                   // 134: aggregator.EstimateFeesReq.InputVariablesEntry
+	(*structpb.Value)(nil),                                // 135: google.protobuf.Value
 }
 var file_avs_proto_depIdxs = []int32{
 	7,   // 0: aggregator.GetTokenMetadataResp.token:type_name -> aggregator.TokenMetadata
-	77,  // 1: aggregator.FixedTimeTrigger.config:type_name -> aggregator.FixedTimeTrigger.Config
-	79,  // 2: aggregator.CronTrigger.config:type_name -> aggregator.CronTrigger.Config
-	81,  // 3: aggregator.BlockTrigger.config:type_name -> aggregator.BlockTrigger.Config
-	86,  // 4: aggregator.EventTrigger.config:type_name -> aggregator.EventTrigger.Config
-	88,  // 5: aggregator.ManualTrigger.config:type_name -> aggregator.ManualTrigger.Config
+	85,  // 1: aggregator.FixedTimeTrigger.config:type_name -> aggregator.FixedTimeTrigger.Config
+	87,  // 2: aggregator.CronTrigger.config:type_name -> aggregator.CronTrigger.Config
+	89,  // 3: aggregator.BlockTrigger.config:type_name -> aggregator.BlockTrigger.Config
+	94,  // 4: aggregator.EventTrigger.config:type_name -> aggregator.EventTrigger.Config
+	96,  // 5: aggregator.ManualTrigger.config:type_name -> aggregator.ManualTrigger.Config
 	0,   // 6: aggregator.TaskTrigger.type:type_name -> aggregator.TriggerType
 	15,  // 7: aggregator.TaskTrigger.manual:type_name -> aggregator.ManualTrigger
 	11,  // 8: aggregator.TaskTrigger.fixed_time:type_name -> aggregator.FixedTimeTrigger
 	12,  // 9: aggregator.TaskTrigger.cron:type_name -> aggregator.CronTrigger
 	13,  // 10: aggregator.TaskTrigger.block:type_name -> aggregator.BlockTrigger
 	14,  // 11: aggregator.TaskTrigger.event:type_name -> aggregator.EventTrigger
-	92,  // 12: aggregator.ETHTransferNode.config:type_name -> aggregator.ETHTransferNode.Config
-	94,  // 13: aggregator.ContractWriteNode.config:type_name -> aggregator.ContractWriteNode.Config
-	99,  // 14: aggregator.ContractReadNode.config:type_name -> aggregator.ContractReadNode.Config
-	103, // 15: aggregator.GraphQLQueryNode.config:type_name -> aggregator.GraphQLQueryNode.Config
-	106, // 16: aggregator.RestAPINode.config:type_name -> aggregator.RestAPINode.Config
-	109, // 17: aggregator.CustomCodeNode.config:type_name -> aggregator.CustomCodeNode.Config
-	112, // 18: aggregator.BranchNode.config:type_name -> aggregator.BranchNode.Config
-	114, // 19: aggregator.FilterNode.config:type_name -> aggregator.FilterNode.Config
+	100, // 12: aggregator.ETHTransferNode.config:type_name -> aggregator.ETHTransferNode.Config
+	102, // 13: aggregator.ContractWriteNode.config:type_name -> aggregator.ContractWriteNode.Config
+	107, // 14: aggregator.ContractReadNode.config:type_name -> aggregator.ContractReadNode.Config
+	111, // 15: aggregator.GraphQLQueryNode.config:type_name -> aggregator.GraphQLQueryNode.Config
+	114, // 16: aggregator.RestAPINode.config:type_name -> aggregator.RestAPINode.Config
+	117, // 17: aggregator.CustomCodeNode.config:type_name -> aggregator.CustomCodeNode.Config
+	120, // 18: aggregator.BranchNode.config:type_name -> aggregator.BranchNode.Config
+	122, // 19: aggregator.FilterNode.config:type_name -> aggregator.FilterNode.Config
 	17,  // 20: aggregator.LoopNode.eth_transfer:type_name -> aggregator.ETHTransferNode
 	18,  // 21: aggregator.LoopNode.contract_write:type_name -> aggregator.ContractWriteNode
 	19,  // 22: aggregator.LoopNode.contract_read:type_name -> aggregator.ContractReadNode
 	20,  // 23: aggregator.LoopNode.graphql_data_query:type_name -> aggregator.GraphQLQueryNode
 	21,  // 24: aggregator.LoopNode.rest_api:type_name -> aggregator.RestAPINode
 	22,  // 25: aggregator.LoopNode.custom_code:type_name -> aggregator.CustomCodeNode
-	116, // 26: aggregator.LoopNode.config:type_name -> aggregator.LoopNode.Config
+	124, // 26: aggregator.LoopNode.config:type_name -> aggregator.LoopNode.Config
 	1,   // 27: aggregator.TaskNode.type:type_name -> aggregator.NodeType
 	17,  // 28: aggregator.TaskNode.eth_transfer:type_name -> aggregator.ETHTransferNode
 	18,  // 29: aggregator.TaskNode.contract_write:type_name -> aggregator.ContractWriteNode
@@ -9080,16 +9935,16 @@ var file_avs_proto_depIdxs = []int32{
 	25,  // 35: aggregator.TaskNode.loop:type_name -> aggregator.LoopNode
 	22,  // 36: aggregator.TaskNode.custom_code:type_name -> aggregator.CustomCodeNode
 	6,   // 37: aggregator.Execution.status:type_name -> aggregator.ExecutionStatus
-	118, // 38: aggregator.Execution.steps:type_name -> aggregator.Execution.Step
+	126, // 38: aggregator.Execution.steps:type_name -> aggregator.Execution.Step
 	5,   // 39: aggregator.Task.status:type_name -> aggregator.TaskStatus
 	16,  // 40: aggregator.Task.trigger:type_name -> aggregator.TaskTrigger
 	27,  // 41: aggregator.Task.nodes:type_name -> aggregator.TaskNode
 	26,  // 42: aggregator.Task.edges:type_name -> aggregator.TaskEdge
-	119, // 43: aggregator.Task.input_variables:type_name -> aggregator.Task.InputVariablesEntry
+	127, // 43: aggregator.Task.input_variables:type_name -> aggregator.Task.InputVariablesEntry
 	16,  // 44: aggregator.CreateTaskReq.trigger:type_name -> aggregator.TaskTrigger
 	27,  // 45: aggregator.CreateTaskReq.nodes:type_name -> aggregator.TaskNode
 	26,  // 46: aggregator.CreateTaskReq.edges:type_name -> aggregator.TaskEdge
-	120, // 47: aggregator.CreateTaskReq.input_variables:type_name -> aggregator.CreateTaskReq.InputVariablesEntry
+	128, // 47: aggregator.CreateTaskReq.input_variables:type_name -> aggregator.CreateTaskReq.InputVariablesEntry
 	35,  // 48: aggregator.ListWalletResp.items:type_name -> aggregator.SmartWallet
 	29,  // 49: aggregator.ListTasksResp.items:type_name -> aggregator.Task
 	54,  // 50: aggregator.ListTasksResp.page_info:type_name -> aggregator.PageInfo
@@ -9097,163 +9952,187 @@ var file_avs_proto_depIdxs = []int32{
 	54,  // 52: aggregator.ListExecutionsResp.page_info:type_name -> aggregator.PageInfo
 	6,   // 53: aggregator.ExecutionStatusResp.status:type_name -> aggregator.ExecutionStatus
 	0,   // 54: aggregator.TriggerTaskReq.trigger_type:type_name -> aggregator.TriggerType
-	82,  // 55: aggregator.TriggerTaskReq.block_trigger:type_name -> aggregator.BlockTrigger.Output
-	78,  // 56: aggregator.TriggerTaskReq.fixed_time_trigger:type_name -> aggregator.FixedTimeTrigger.Output
-	80,  // 57: aggregator.TriggerTaskReq.cron_trigger:type_name -> aggregator.CronTrigger.Output
-	87,  // 58: aggregator.TriggerTaskReq.event_trigger:type_name -> aggregator.EventTrigger.Output
-	89,  // 59: aggregator.TriggerTaskReq.manual_trigger:type_name -> aggregator.ManualTrigger.Output
+	90,  // 55: aggregator.TriggerTaskReq.block_trigger:type_name -> aggregator.BlockTrigger.Output
+	86,  // 56: aggregator.TriggerTaskReq.fixed_time_trigger:type_name -> aggregator.FixedTimeTrigger.Output
+	88,  // 57: aggregator.TriggerTaskReq.cron_trigger:type_name -> aggregator.CronTrigger.Output
+	95,  // 58: aggregator.TriggerTaskReq.event_trigger:type_name -> aggregator.EventTrigger.Output
+	97,  // 59: aggregator.TriggerTaskReq.manual_trigger:type_name -> aggregator.ManualTrigger.Output
 	6,   // 60: aggregator.TriggerTaskResp.status:type_name -> aggregator.ExecutionStatus
-	118, // 61: aggregator.TriggerTaskResp.steps:type_name -> aggregator.Execution.Step
+	126, // 61: aggregator.TriggerTaskResp.steps:type_name -> aggregator.Execution.Step
 	55,  // 62: aggregator.ListSecretsResp.items:type_name -> aggregator.Secret
 	54,  // 63: aggregator.ListSecretsResp.page_info:type_name -> aggregator.PageInfo
 	1,   // 64: aggregator.RunNodeWithInputsReq.node_type:type_name -> aggregator.NodeType
-	121, // 65: aggregator.RunNodeWithInputsReq.node_config:type_name -> aggregator.RunNodeWithInputsReq.NodeConfigEntry
-	122, // 66: aggregator.RunNodeWithInputsReq.input_variables:type_name -> aggregator.RunNodeWithInputsReq.InputVariablesEntry
-	126, // 67: aggregator.RunNodeWithInputsResp.metadata:type_name -> google.protobuf.Value
-	126, // 68: aggregator.RunNodeWithInputsResp.execution_context:type_name -> google.protobuf.Value
+	129, // 65: aggregator.RunNodeWithInputsReq.node_config:type_name -> aggregator.RunNodeWithInputsReq.NodeConfigEntry
+	130, // 66: aggregator.RunNodeWithInputsReq.input_variables:type_name -> aggregator.RunNodeWithInputsReq.InputVariablesEntry
+	135, // 67: aggregator.RunNodeWithInputsResp.metadata:type_name -> google.protobuf.Value
+	135, // 68: aggregator.RunNodeWithInputsResp.execution_context:type_name -> google.protobuf.Value
 	4,   // 69: aggregator.RunNodeWithInputsResp.error_code:type_name -> aggregator.ErrorCode
-	93,  // 70: aggregator.RunNodeWithInputsResp.eth_transfer:type_name -> aggregator.ETHTransferNode.Output
-	104, // 71: aggregator.RunNodeWithInputsResp.graphql:type_name -> aggregator.GraphQLQueryNode.Output
-	101, // 72: aggregator.RunNodeWithInputsResp.contract_read:type_name -> aggregator.ContractReadNode.Output
-	96,  // 73: aggregator.RunNodeWithInputsResp.contract_write:type_name -> aggregator.ContractWriteNode.Output
-	110, // 74: aggregator.RunNodeWithInputsResp.custom_code:type_name -> aggregator.CustomCodeNode.Output
-	107, // 75: aggregator.RunNodeWithInputsResp.rest_api:type_name -> aggregator.RestAPINode.Output
-	113, // 76: aggregator.RunNodeWithInputsResp.branch:type_name -> aggregator.BranchNode.Output
-	115, // 77: aggregator.RunNodeWithInputsResp.filter:type_name -> aggregator.FilterNode.Output
-	117, // 78: aggregator.RunNodeWithInputsResp.loop:type_name -> aggregator.LoopNode.Output
+	101, // 70: aggregator.RunNodeWithInputsResp.eth_transfer:type_name -> aggregator.ETHTransferNode.Output
+	112, // 71: aggregator.RunNodeWithInputsResp.graphql:type_name -> aggregator.GraphQLQueryNode.Output
+	109, // 72: aggregator.RunNodeWithInputsResp.contract_read:type_name -> aggregator.ContractReadNode.Output
+	104, // 73: aggregator.RunNodeWithInputsResp.contract_write:type_name -> aggregator.ContractWriteNode.Output
+	118, // 74: aggregator.RunNodeWithInputsResp.custom_code:type_name -> aggregator.CustomCodeNode.Output
+	115, // 75: aggregator.RunNodeWithInputsResp.rest_api:type_name -> aggregator.RestAPINode.Output
+	121, // 76: aggregator.RunNodeWithInputsResp.branch:type_name -> aggregator.BranchNode.Output
+	123, // 77: aggregator.RunNodeWithInputsResp.filter:type_name -> aggregator.FilterNode.Output
+	125, // 78: aggregator.RunNodeWithInputsResp.loop:type_name -> aggregator.LoopNode.Output
 	0,   // 79: aggregator.RunTriggerReq.trigger_type:type_name -> aggregator.TriggerType
-	123, // 80: aggregator.RunTriggerReq.trigger_config:type_name -> aggregator.RunTriggerReq.TriggerConfigEntry
-	124, // 81: aggregator.RunTriggerReq.trigger_input:type_name -> aggregator.RunTriggerReq.TriggerInputEntry
-	126, // 82: aggregator.RunTriggerResp.metadata:type_name -> google.protobuf.Value
-	126, // 83: aggregator.RunTriggerResp.execution_context:type_name -> google.protobuf.Value
+	131, // 80: aggregator.RunTriggerReq.trigger_config:type_name -> aggregator.RunTriggerReq.TriggerConfigEntry
+	132, // 81: aggregator.RunTriggerReq.trigger_input:type_name -> aggregator.RunTriggerReq.TriggerInputEntry
+	135, // 82: aggregator.RunTriggerResp.metadata:type_name -> google.protobuf.Value
+	135, // 83: aggregator.RunTriggerResp.execution_context:type_name -> google.protobuf.Value
 	4,   // 84: aggregator.RunTriggerResp.error_code:type_name -> aggregator.ErrorCode
-	82,  // 85: aggregator.RunTriggerResp.block_trigger:type_name -> aggregator.BlockTrigger.Output
-	78,  // 86: aggregator.RunTriggerResp.fixed_time_trigger:type_name -> aggregator.FixedTimeTrigger.Output
-	80,  // 87: aggregator.RunTriggerResp.cron_trigger:type_name -> aggregator.CronTrigger.Output
-	87,  // 88: aggregator.RunTriggerResp.event_trigger:type_name -> aggregator.EventTrigger.Output
-	89,  // 89: aggregator.RunTriggerResp.manual_trigger:type_name -> aggregator.ManualTrigger.Output
+	90,  // 85: aggregator.RunTriggerResp.block_trigger:type_name -> aggregator.BlockTrigger.Output
+	86,  // 86: aggregator.RunTriggerResp.fixed_time_trigger:type_name -> aggregator.FixedTimeTrigger.Output
+	88,  // 87: aggregator.RunTriggerResp.cron_trigger:type_name -> aggregator.CronTrigger.Output
+	95,  // 88: aggregator.RunTriggerResp.event_trigger:type_name -> aggregator.EventTrigger.Output
+	97,  // 89: aggregator.RunTriggerResp.manual_trigger:type_name -> aggregator.ManualTrigger.Output
 	16,  // 90: aggregator.SimulateTaskReq.trigger:type_name -> aggregator.TaskTrigger
 	27,  // 91: aggregator.SimulateTaskReq.nodes:type_name -> aggregator.TaskNode
 	26,  // 92: aggregator.SimulateTaskReq.edges:type_name -> aggregator.TaskEdge
-	125, // 93: aggregator.SimulateTaskReq.input_variables:type_name -> aggregator.SimulateTaskReq.InputVariablesEntry
-	126, // 94: aggregator.FixedTimeTrigger.Output.data:type_name -> google.protobuf.Value
-	126, // 95: aggregator.CronTrigger.Output.data:type_name -> google.protobuf.Value
-	126, // 96: aggregator.BlockTrigger.Output.data:type_name -> google.protobuf.Value
-	85,  // 97: aggregator.EventTrigger.Query.topics:type_name -> aggregator.EventTrigger.Topics
-	126, // 98: aggregator.EventTrigger.Query.contract_abi:type_name -> google.protobuf.Value
-	76,  // 99: aggregator.EventTrigger.Query.conditions:type_name -> aggregator.EventCondition
-	84,  // 100: aggregator.EventTrigger.Query.method_calls:type_name -> aggregator.EventTrigger.MethodCall
-	83,  // 101: aggregator.EventTrigger.Config.queries:type_name -> aggregator.EventTrigger.Query
-	126, // 102: aggregator.EventTrigger.Output.data:type_name -> google.protobuf.Value
-	126, // 103: aggregator.ManualTrigger.Config.data:type_name -> google.protobuf.Value
-	90,  // 104: aggregator.ManualTrigger.Config.headers:type_name -> aggregator.ManualTrigger.Config.HeadersEntry
-	91,  // 105: aggregator.ManualTrigger.Config.pathParams:type_name -> aggregator.ManualTrigger.Config.PathParamsEntry
-	126, // 106: aggregator.ManualTrigger.Output.data:type_name -> google.protobuf.Value
-	126, // 107: aggregator.ETHTransferNode.Output.data:type_name -> google.protobuf.Value
-	126, // 108: aggregator.ContractWriteNode.Config.contract_abi:type_name -> google.protobuf.Value
-	95,  // 109: aggregator.ContractWriteNode.Config.method_calls:type_name -> aggregator.ContractWriteNode.MethodCall
-	126, // 110: aggregator.ContractWriteNode.Output.data:type_name -> google.protobuf.Value
-	126, // 111: aggregator.ContractWriteNode.MethodResult.method_abi:type_name -> google.protobuf.Value
-	126, // 112: aggregator.ContractWriteNode.MethodResult.receipt:type_name -> google.protobuf.Value
-	126, // 113: aggregator.ContractWriteNode.MethodResult.value:type_name -> google.protobuf.Value
-	126, // 114: aggregator.ContractReadNode.Config.contract_abi:type_name -> google.protobuf.Value
-	98,  // 115: aggregator.ContractReadNode.Config.method_calls:type_name -> aggregator.ContractReadNode.MethodCall
-	102, // 116: aggregator.ContractReadNode.MethodResult.data:type_name -> aggregator.ContractReadNode.MethodResult.StructuredField
-	126, // 117: aggregator.ContractReadNode.Output.data:type_name -> google.protobuf.Value
-	105, // 118: aggregator.GraphQLQueryNode.Config.variables:type_name -> aggregator.GraphQLQueryNode.Config.VariablesEntry
-	126, // 119: aggregator.GraphQLQueryNode.Output.data:type_name -> google.protobuf.Value
-	108, // 120: aggregator.RestAPINode.Config.headers:type_name -> aggregator.RestAPINode.Config.HeadersEntry
-	126, // 121: aggregator.RestAPINode.Output.data:type_name -> google.protobuf.Value
-	3,   // 122: aggregator.CustomCodeNode.Config.lang:type_name -> aggregator.Lang
-	126, // 123: aggregator.CustomCodeNode.Output.data:type_name -> google.protobuf.Value
-	111, // 124: aggregator.BranchNode.Config.conditions:type_name -> aggregator.BranchNode.Condition
-	126, // 125: aggregator.BranchNode.Output.data:type_name -> google.protobuf.Value
-	126, // 126: aggregator.FilterNode.Output.data:type_name -> google.protobuf.Value
-	2,   // 127: aggregator.LoopNode.Config.execution_mode:type_name -> aggregator.ExecutionMode
-	126, // 128: aggregator.LoopNode.Output.data:type_name -> google.protobuf.Value
-	126, // 129: aggregator.Execution.Step.config:type_name -> google.protobuf.Value
-	126, // 130: aggregator.Execution.Step.metadata:type_name -> google.protobuf.Value
-	126, // 131: aggregator.Execution.Step.execution_context:type_name -> google.protobuf.Value
-	82,  // 132: aggregator.Execution.Step.block_trigger:type_name -> aggregator.BlockTrigger.Output
-	78,  // 133: aggregator.Execution.Step.fixed_time_trigger:type_name -> aggregator.FixedTimeTrigger.Output
-	80,  // 134: aggregator.Execution.Step.cron_trigger:type_name -> aggregator.CronTrigger.Output
-	87,  // 135: aggregator.Execution.Step.event_trigger:type_name -> aggregator.EventTrigger.Output
-	89,  // 136: aggregator.Execution.Step.manual_trigger:type_name -> aggregator.ManualTrigger.Output
-	93,  // 137: aggregator.Execution.Step.eth_transfer:type_name -> aggregator.ETHTransferNode.Output
-	104, // 138: aggregator.Execution.Step.graphql:type_name -> aggregator.GraphQLQueryNode.Output
-	101, // 139: aggregator.Execution.Step.contract_read:type_name -> aggregator.ContractReadNode.Output
-	96,  // 140: aggregator.Execution.Step.contract_write:type_name -> aggregator.ContractWriteNode.Output
-	110, // 141: aggregator.Execution.Step.custom_code:type_name -> aggregator.CustomCodeNode.Output
-	107, // 142: aggregator.Execution.Step.rest_api:type_name -> aggregator.RestAPINode.Output
-	113, // 143: aggregator.Execution.Step.branch:type_name -> aggregator.BranchNode.Output
-	115, // 144: aggregator.Execution.Step.filter:type_name -> aggregator.FilterNode.Output
-	117, // 145: aggregator.Execution.Step.loop:type_name -> aggregator.LoopNode.Output
-	126, // 146: aggregator.Task.InputVariablesEntry.value:type_name -> google.protobuf.Value
-	126, // 147: aggregator.CreateTaskReq.InputVariablesEntry.value:type_name -> google.protobuf.Value
-	126, // 148: aggregator.RunNodeWithInputsReq.NodeConfigEntry.value:type_name -> google.protobuf.Value
-	126, // 149: aggregator.RunNodeWithInputsReq.InputVariablesEntry.value:type_name -> google.protobuf.Value
-	126, // 150: aggregator.RunTriggerReq.TriggerConfigEntry.value:type_name -> google.protobuf.Value
-	126, // 151: aggregator.RunTriggerReq.TriggerInputEntry.value:type_name -> google.protobuf.Value
-	126, // 152: aggregator.SimulateTaskReq.InputVariablesEntry.value:type_name -> google.protobuf.Value
-	43,  // 153: aggregator.Aggregator.GetKey:input_type -> aggregator.GetKeyReq
-	59,  // 154: aggregator.Aggregator.GetSignatureFormat:input_type -> aggregator.GetSignatureFormatReq
-	32,  // 155: aggregator.Aggregator.GetNonce:input_type -> aggregator.NonceRequest
-	45,  // 156: aggregator.Aggregator.GetWallet:input_type -> aggregator.GetWalletReq
-	47,  // 157: aggregator.Aggregator.SetWallet:input_type -> aggregator.SetWalletReq
-	34,  // 158: aggregator.Aggregator.ListWallets:input_type -> aggregator.ListWalletReq
-	48,  // 159: aggregator.Aggregator.WithdrawFunds:input_type -> aggregator.WithdrawFundsReq
-	30,  // 160: aggregator.Aggregator.CreateTask:input_type -> aggregator.CreateTaskReq
-	37,  // 161: aggregator.Aggregator.ListTasks:input_type -> aggregator.ListTasksReq
-	10,  // 162: aggregator.Aggregator.GetTask:input_type -> aggregator.IdReq
-	39,  // 163: aggregator.Aggregator.ListExecutions:input_type -> aggregator.ListExecutionsReq
-	41,  // 164: aggregator.Aggregator.GetExecution:input_type -> aggregator.ExecutionReq
-	41,  // 165: aggregator.Aggregator.GetExecutionStatus:input_type -> aggregator.ExecutionReq
-	10,  // 166: aggregator.Aggregator.CancelTask:input_type -> aggregator.IdReq
-	10,  // 167: aggregator.Aggregator.DeleteTask:input_type -> aggregator.IdReq
-	50,  // 168: aggregator.Aggregator.TriggerTask:input_type -> aggregator.TriggerTaskReq
-	52,  // 169: aggregator.Aggregator.CreateSecret:input_type -> aggregator.CreateOrUpdateSecretReq
-	57,  // 170: aggregator.Aggregator.DeleteSecret:input_type -> aggregator.DeleteSecretReq
-	53,  // 171: aggregator.Aggregator.ListSecrets:input_type -> aggregator.ListSecretsReq
-	52,  // 172: aggregator.Aggregator.UpdateSecret:input_type -> aggregator.CreateOrUpdateSecretReq
-	65,  // 173: aggregator.Aggregator.GetWorkflowCount:input_type -> aggregator.GetWorkflowCountReq
-	67,  // 174: aggregator.Aggregator.GetExecutionCount:input_type -> aggregator.GetExecutionCountReq
-	69,  // 175: aggregator.Aggregator.GetExecutionStats:input_type -> aggregator.GetExecutionStatsReq
-	71,  // 176: aggregator.Aggregator.RunNodeWithInputs:input_type -> aggregator.RunNodeWithInputsReq
-	73,  // 177: aggregator.Aggregator.RunTrigger:input_type -> aggregator.RunTriggerReq
-	75,  // 178: aggregator.Aggregator.SimulateTask:input_type -> aggregator.SimulateTaskReq
-	8,   // 179: aggregator.Aggregator.GetTokenMetadata:input_type -> aggregator.GetTokenMetadataReq
-	44,  // 180: aggregator.Aggregator.GetKey:output_type -> aggregator.KeyResp
-	60,  // 181: aggregator.Aggregator.GetSignatureFormat:output_type -> aggregator.GetSignatureFormatResp
-	33,  // 182: aggregator.Aggregator.GetNonce:output_type -> aggregator.NonceResp
-	46,  // 183: aggregator.Aggregator.GetWallet:output_type -> aggregator.GetWalletResp
-	46,  // 184: aggregator.Aggregator.SetWallet:output_type -> aggregator.GetWalletResp
-	36,  // 185: aggregator.Aggregator.ListWallets:output_type -> aggregator.ListWalletResp
-	49,  // 186: aggregator.Aggregator.WithdrawFunds:output_type -> aggregator.WithdrawFundsResp
-	31,  // 187: aggregator.Aggregator.CreateTask:output_type -> aggregator.CreateTaskResp
-	38,  // 188: aggregator.Aggregator.ListTasks:output_type -> aggregator.ListTasksResp
-	29,  // 189: aggregator.Aggregator.GetTask:output_type -> aggregator.Task
-	40,  // 190: aggregator.Aggregator.ListExecutions:output_type -> aggregator.ListExecutionsResp
-	28,  // 191: aggregator.Aggregator.GetExecution:output_type -> aggregator.Execution
-	42,  // 192: aggregator.Aggregator.GetExecutionStatus:output_type -> aggregator.ExecutionStatusResp
-	64,  // 193: aggregator.Aggregator.CancelTask:output_type -> aggregator.CancelTaskResp
-	63,  // 194: aggregator.Aggregator.DeleteTask:output_type -> aggregator.DeleteTaskResp
-	51,  // 195: aggregator.Aggregator.TriggerTask:output_type -> aggregator.TriggerTaskResp
-	61,  // 196: aggregator.Aggregator.CreateSecret:output_type -> aggregator.CreateSecretResp
-	58,  // 197: aggregator.Aggregator.DeleteSecret:output_type -> aggregator.DeleteSecretResp
-	56,  // 198: aggregator.Aggregator.ListSecrets:output_type -> aggregator.ListSecretsResp
-	62,  // 199: aggregator.Aggregator.UpdateSecret:output_type -> aggregator.UpdateSecretResp
-	66,  // 200: aggregator.Aggregator.GetWorkflowCount:output_type -> aggregator.GetWorkflowCountResp
-	68,  // 201: aggregator.Aggregator.GetExecutionCount:output_type -> aggregator.GetExecutionCountResp
-	70,  // 202: aggregator.Aggregator.GetExecutionStats:output_type -> aggregator.GetExecutionStatsResp
-	72,  // 203: aggregator.Aggregator.RunNodeWithInputs:output_type -> aggregator.RunNodeWithInputsResp
-	74,  // 204: aggregator.Aggregator.RunTrigger:output_type -> aggregator.RunTriggerResp
-	28,  // 205: aggregator.Aggregator.SimulateTask:output_type -> aggregator.Execution
-	9,   // 206: aggregator.Aggregator.GetTokenMetadata:output_type -> aggregator.GetTokenMetadataResp
-	180, // [180:207] is the sub-list for method output_type
-	153, // [153:180] is the sub-list for method input_type
-	153, // [153:153] is the sub-list for extension type_name
-	153, // [153:153] is the sub-list for extension extendee
-	0,   // [0:153] is the sub-list for field type_name
+	133, // 93: aggregator.SimulateTaskReq.input_variables:type_name -> aggregator.SimulateTaskReq.InputVariablesEntry
+	16,  // 94: aggregator.EstimateFeesReq.trigger:type_name -> aggregator.TaskTrigger
+	27,  // 95: aggregator.EstimateFeesReq.nodes:type_name -> aggregator.TaskNode
+	26,  // 96: aggregator.EstimateFeesReq.edges:type_name -> aggregator.TaskEdge
+	134, // 97: aggregator.EstimateFeesReq.input_variables:type_name -> aggregator.EstimateFeesReq.InputVariablesEntry
+	77,  // 98: aggregator.GasFeeBreakdown.total_gas_fees:type_name -> aggregator.FeeAmount
+	79,  // 99: aggregator.GasFeeBreakdown.operations:type_name -> aggregator.GasOperationFee
+	77,  // 100: aggregator.GasOperationFee.fee:type_name -> aggregator.FeeAmount
+	77,  // 101: aggregator.SmartWalletCreationFee.creation_fee:type_name -> aggregator.FeeAmount
+	77,  // 102: aggregator.SmartWalletCreationFee.initial_funding:type_name -> aggregator.FeeAmount
+	77,  // 103: aggregator.AutomationFee.base_fee:type_name -> aggregator.FeeAmount
+	77,  // 104: aggregator.AutomationFee.monitoring_fee:type_name -> aggregator.FeeAmount
+	77,  // 105: aggregator.AutomationFee.execution_fee:type_name -> aggregator.FeeAmount
+	77,  // 106: aggregator.FeeDiscount.discount_amount:type_name -> aggregator.FeeAmount
+	4,   // 107: aggregator.EstimateFeesResp.error_code:type_name -> aggregator.ErrorCode
+	78,  // 108: aggregator.EstimateFeesResp.gas_fees:type_name -> aggregator.GasFeeBreakdown
+	81,  // 109: aggregator.EstimateFeesResp.automation_fees:type_name -> aggregator.AutomationFee
+	80,  // 110: aggregator.EstimateFeesResp.creation_fees:type_name -> aggregator.SmartWalletCreationFee
+	77,  // 111: aggregator.EstimateFeesResp.total_fees:type_name -> aggregator.FeeAmount
+	82,  // 112: aggregator.EstimateFeesResp.discounts:type_name -> aggregator.FeeDiscount
+	77,  // 113: aggregator.EstimateFeesResp.total_discounts:type_name -> aggregator.FeeAmount
+	77,  // 114: aggregator.EstimateFeesResp.final_total:type_name -> aggregator.FeeAmount
+	135, // 115: aggregator.FixedTimeTrigger.Output.data:type_name -> google.protobuf.Value
+	135, // 116: aggregator.CronTrigger.Output.data:type_name -> google.protobuf.Value
+	135, // 117: aggregator.BlockTrigger.Output.data:type_name -> google.protobuf.Value
+	93,  // 118: aggregator.EventTrigger.Query.topics:type_name -> aggregator.EventTrigger.Topics
+	135, // 119: aggregator.EventTrigger.Query.contract_abi:type_name -> google.protobuf.Value
+	84,  // 120: aggregator.EventTrigger.Query.conditions:type_name -> aggregator.EventCondition
+	92,  // 121: aggregator.EventTrigger.Query.method_calls:type_name -> aggregator.EventTrigger.MethodCall
+	91,  // 122: aggregator.EventTrigger.Config.queries:type_name -> aggregator.EventTrigger.Query
+	135, // 123: aggregator.EventTrigger.Output.data:type_name -> google.protobuf.Value
+	135, // 124: aggregator.ManualTrigger.Config.data:type_name -> google.protobuf.Value
+	98,  // 125: aggregator.ManualTrigger.Config.headers:type_name -> aggregator.ManualTrigger.Config.HeadersEntry
+	99,  // 126: aggregator.ManualTrigger.Config.pathParams:type_name -> aggregator.ManualTrigger.Config.PathParamsEntry
+	135, // 127: aggregator.ManualTrigger.Output.data:type_name -> google.protobuf.Value
+	135, // 128: aggregator.ETHTransferNode.Output.data:type_name -> google.protobuf.Value
+	135, // 129: aggregator.ContractWriteNode.Config.contract_abi:type_name -> google.protobuf.Value
+	103, // 130: aggregator.ContractWriteNode.Config.method_calls:type_name -> aggregator.ContractWriteNode.MethodCall
+	135, // 131: aggregator.ContractWriteNode.Output.data:type_name -> google.protobuf.Value
+	135, // 132: aggregator.ContractWriteNode.MethodResult.method_abi:type_name -> google.protobuf.Value
+	135, // 133: aggregator.ContractWriteNode.MethodResult.receipt:type_name -> google.protobuf.Value
+	135, // 134: aggregator.ContractWriteNode.MethodResult.value:type_name -> google.protobuf.Value
+	135, // 135: aggregator.ContractReadNode.Config.contract_abi:type_name -> google.protobuf.Value
+	106, // 136: aggregator.ContractReadNode.Config.method_calls:type_name -> aggregator.ContractReadNode.MethodCall
+	110, // 137: aggregator.ContractReadNode.MethodResult.data:type_name -> aggregator.ContractReadNode.MethodResult.StructuredField
+	135, // 138: aggregator.ContractReadNode.Output.data:type_name -> google.protobuf.Value
+	113, // 139: aggregator.GraphQLQueryNode.Config.variables:type_name -> aggregator.GraphQLQueryNode.Config.VariablesEntry
+	135, // 140: aggregator.GraphQLQueryNode.Output.data:type_name -> google.protobuf.Value
+	116, // 141: aggregator.RestAPINode.Config.headers:type_name -> aggregator.RestAPINode.Config.HeadersEntry
+	135, // 142: aggregator.RestAPINode.Output.data:type_name -> google.protobuf.Value
+	3,   // 143: aggregator.CustomCodeNode.Config.lang:type_name -> aggregator.Lang
+	135, // 144: aggregator.CustomCodeNode.Output.data:type_name -> google.protobuf.Value
+	119, // 145: aggregator.BranchNode.Config.conditions:type_name -> aggregator.BranchNode.Condition
+	135, // 146: aggregator.BranchNode.Output.data:type_name -> google.protobuf.Value
+	135, // 147: aggregator.FilterNode.Output.data:type_name -> google.protobuf.Value
+	2,   // 148: aggregator.LoopNode.Config.execution_mode:type_name -> aggregator.ExecutionMode
+	135, // 149: aggregator.LoopNode.Output.data:type_name -> google.protobuf.Value
+	135, // 150: aggregator.Execution.Step.config:type_name -> google.protobuf.Value
+	135, // 151: aggregator.Execution.Step.metadata:type_name -> google.protobuf.Value
+	135, // 152: aggregator.Execution.Step.execution_context:type_name -> google.protobuf.Value
+	90,  // 153: aggregator.Execution.Step.block_trigger:type_name -> aggregator.BlockTrigger.Output
+	86,  // 154: aggregator.Execution.Step.fixed_time_trigger:type_name -> aggregator.FixedTimeTrigger.Output
+	88,  // 155: aggregator.Execution.Step.cron_trigger:type_name -> aggregator.CronTrigger.Output
+	95,  // 156: aggregator.Execution.Step.event_trigger:type_name -> aggregator.EventTrigger.Output
+	97,  // 157: aggregator.Execution.Step.manual_trigger:type_name -> aggregator.ManualTrigger.Output
+	101, // 158: aggregator.Execution.Step.eth_transfer:type_name -> aggregator.ETHTransferNode.Output
+	112, // 159: aggregator.Execution.Step.graphql:type_name -> aggregator.GraphQLQueryNode.Output
+	109, // 160: aggregator.Execution.Step.contract_read:type_name -> aggregator.ContractReadNode.Output
+	104, // 161: aggregator.Execution.Step.contract_write:type_name -> aggregator.ContractWriteNode.Output
+	118, // 162: aggregator.Execution.Step.custom_code:type_name -> aggregator.CustomCodeNode.Output
+	115, // 163: aggregator.Execution.Step.rest_api:type_name -> aggregator.RestAPINode.Output
+	121, // 164: aggregator.Execution.Step.branch:type_name -> aggregator.BranchNode.Output
+	123, // 165: aggregator.Execution.Step.filter:type_name -> aggregator.FilterNode.Output
+	125, // 166: aggregator.Execution.Step.loop:type_name -> aggregator.LoopNode.Output
+	135, // 167: aggregator.Task.InputVariablesEntry.value:type_name -> google.protobuf.Value
+	135, // 168: aggregator.CreateTaskReq.InputVariablesEntry.value:type_name -> google.protobuf.Value
+	135, // 169: aggregator.RunNodeWithInputsReq.NodeConfigEntry.value:type_name -> google.protobuf.Value
+	135, // 170: aggregator.RunNodeWithInputsReq.InputVariablesEntry.value:type_name -> google.protobuf.Value
+	135, // 171: aggregator.RunTriggerReq.TriggerConfigEntry.value:type_name -> google.protobuf.Value
+	135, // 172: aggregator.RunTriggerReq.TriggerInputEntry.value:type_name -> google.protobuf.Value
+	135, // 173: aggregator.SimulateTaskReq.InputVariablesEntry.value:type_name -> google.protobuf.Value
+	135, // 174: aggregator.EstimateFeesReq.InputVariablesEntry.value:type_name -> google.protobuf.Value
+	43,  // 175: aggregator.Aggregator.GetKey:input_type -> aggregator.GetKeyReq
+	59,  // 176: aggregator.Aggregator.GetSignatureFormat:input_type -> aggregator.GetSignatureFormatReq
+	32,  // 177: aggregator.Aggregator.GetNonce:input_type -> aggregator.NonceRequest
+	45,  // 178: aggregator.Aggregator.GetWallet:input_type -> aggregator.GetWalletReq
+	47,  // 179: aggregator.Aggregator.SetWallet:input_type -> aggregator.SetWalletReq
+	34,  // 180: aggregator.Aggregator.ListWallets:input_type -> aggregator.ListWalletReq
+	48,  // 181: aggregator.Aggregator.WithdrawFunds:input_type -> aggregator.WithdrawFundsReq
+	30,  // 182: aggregator.Aggregator.CreateTask:input_type -> aggregator.CreateTaskReq
+	37,  // 183: aggregator.Aggregator.ListTasks:input_type -> aggregator.ListTasksReq
+	10,  // 184: aggregator.Aggregator.GetTask:input_type -> aggregator.IdReq
+	39,  // 185: aggregator.Aggregator.ListExecutions:input_type -> aggregator.ListExecutionsReq
+	41,  // 186: aggregator.Aggregator.GetExecution:input_type -> aggregator.ExecutionReq
+	41,  // 187: aggregator.Aggregator.GetExecutionStatus:input_type -> aggregator.ExecutionReq
+	10,  // 188: aggregator.Aggregator.CancelTask:input_type -> aggregator.IdReq
+	10,  // 189: aggregator.Aggregator.DeleteTask:input_type -> aggregator.IdReq
+	50,  // 190: aggregator.Aggregator.TriggerTask:input_type -> aggregator.TriggerTaskReq
+	52,  // 191: aggregator.Aggregator.CreateSecret:input_type -> aggregator.CreateOrUpdateSecretReq
+	57,  // 192: aggregator.Aggregator.DeleteSecret:input_type -> aggregator.DeleteSecretReq
+	53,  // 193: aggregator.Aggregator.ListSecrets:input_type -> aggregator.ListSecretsReq
+	52,  // 194: aggregator.Aggregator.UpdateSecret:input_type -> aggregator.CreateOrUpdateSecretReq
+	65,  // 195: aggregator.Aggregator.GetWorkflowCount:input_type -> aggregator.GetWorkflowCountReq
+	67,  // 196: aggregator.Aggregator.GetExecutionCount:input_type -> aggregator.GetExecutionCountReq
+	69,  // 197: aggregator.Aggregator.GetExecutionStats:input_type -> aggregator.GetExecutionStatsReq
+	71,  // 198: aggregator.Aggregator.RunNodeWithInputs:input_type -> aggregator.RunNodeWithInputsReq
+	73,  // 199: aggregator.Aggregator.RunTrigger:input_type -> aggregator.RunTriggerReq
+	75,  // 200: aggregator.Aggregator.SimulateTask:input_type -> aggregator.SimulateTaskReq
+	8,   // 201: aggregator.Aggregator.GetTokenMetadata:input_type -> aggregator.GetTokenMetadataReq
+	76,  // 202: aggregator.Aggregator.EstimateFees:input_type -> aggregator.EstimateFeesReq
+	44,  // 203: aggregator.Aggregator.GetKey:output_type -> aggregator.KeyResp
+	60,  // 204: aggregator.Aggregator.GetSignatureFormat:output_type -> aggregator.GetSignatureFormatResp
+	33,  // 205: aggregator.Aggregator.GetNonce:output_type -> aggregator.NonceResp
+	46,  // 206: aggregator.Aggregator.GetWallet:output_type -> aggregator.GetWalletResp
+	46,  // 207: aggregator.Aggregator.SetWallet:output_type -> aggregator.GetWalletResp
+	36,  // 208: aggregator.Aggregator.ListWallets:output_type -> aggregator.ListWalletResp
+	49,  // 209: aggregator.Aggregator.WithdrawFunds:output_type -> aggregator.WithdrawFundsResp
+	31,  // 210: aggregator.Aggregator.CreateTask:output_type -> aggregator.CreateTaskResp
+	38,  // 211: aggregator.Aggregator.ListTasks:output_type -> aggregator.ListTasksResp
+	29,  // 212: aggregator.Aggregator.GetTask:output_type -> aggregator.Task
+	40,  // 213: aggregator.Aggregator.ListExecutions:output_type -> aggregator.ListExecutionsResp
+	28,  // 214: aggregator.Aggregator.GetExecution:output_type -> aggregator.Execution
+	42,  // 215: aggregator.Aggregator.GetExecutionStatus:output_type -> aggregator.ExecutionStatusResp
+	64,  // 216: aggregator.Aggregator.CancelTask:output_type -> aggregator.CancelTaskResp
+	63,  // 217: aggregator.Aggregator.DeleteTask:output_type -> aggregator.DeleteTaskResp
+	51,  // 218: aggregator.Aggregator.TriggerTask:output_type -> aggregator.TriggerTaskResp
+	61,  // 219: aggregator.Aggregator.CreateSecret:output_type -> aggregator.CreateSecretResp
+	58,  // 220: aggregator.Aggregator.DeleteSecret:output_type -> aggregator.DeleteSecretResp
+	56,  // 221: aggregator.Aggregator.ListSecrets:output_type -> aggregator.ListSecretsResp
+	62,  // 222: aggregator.Aggregator.UpdateSecret:output_type -> aggregator.UpdateSecretResp
+	66,  // 223: aggregator.Aggregator.GetWorkflowCount:output_type -> aggregator.GetWorkflowCountResp
+	68,  // 224: aggregator.Aggregator.GetExecutionCount:output_type -> aggregator.GetExecutionCountResp
+	70,  // 225: aggregator.Aggregator.GetExecutionStats:output_type -> aggregator.GetExecutionStatsResp
+	72,  // 226: aggregator.Aggregator.RunNodeWithInputs:output_type -> aggregator.RunNodeWithInputsResp
+	74,  // 227: aggregator.Aggregator.RunTrigger:output_type -> aggregator.RunTriggerResp
+	28,  // 228: aggregator.Aggregator.SimulateTask:output_type -> aggregator.Execution
+	9,   // 229: aggregator.Aggregator.GetTokenMetadata:output_type -> aggregator.GetTokenMetadataResp
+	83,  // 230: aggregator.Aggregator.EstimateFees:output_type -> aggregator.EstimateFeesResp
+	203, // [203:231] is the sub-list for method output_type
+	175, // [175:203] is the sub-list for method input_type
+	175, // [175:175] is the sub-list for extension type_name
+	175, // [175:175] is the sub-list for extension extendee
+	0,   // [0:175] is the sub-list for field type_name
 }
 
 func init() { file_avs_proto_init() }
@@ -9313,12 +10192,12 @@ func file_avs_proto_init() {
 		(*RunTriggerResp_EventTrigger)(nil),
 		(*RunTriggerResp_ManualTrigger)(nil),
 	}
-	file_avs_proto_msgTypes[76].OneofWrappers = []any{}
-	file_avs_proto_msgTypes[77].OneofWrappers = []any{}
-	file_avs_proto_msgTypes[88].OneofWrappers = []any{}
-	file_avs_proto_msgTypes[90].OneofWrappers = []any{}
-	file_avs_proto_msgTypes[91].OneofWrappers = []any{}
-	file_avs_proto_msgTypes[111].OneofWrappers = []any{
+	file_avs_proto_msgTypes[84].OneofWrappers = []any{}
+	file_avs_proto_msgTypes[85].OneofWrappers = []any{}
+	file_avs_proto_msgTypes[96].OneofWrappers = []any{}
+	file_avs_proto_msgTypes[98].OneofWrappers = []any{}
+	file_avs_proto_msgTypes[99].OneofWrappers = []any{}
+	file_avs_proto_msgTypes[119].OneofWrappers = []any{
 		(*Execution_Step_BlockTrigger)(nil),
 		(*Execution_Step_FixedTimeTrigger)(nil),
 		(*Execution_Step_CronTrigger)(nil),
@@ -9340,7 +10219,7 @@ func file_avs_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_avs_proto_rawDesc), len(file_avs_proto_rawDesc)),
 			NumEnums:      7,
-			NumMessages:   119,
+			NumMessages:   128,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
